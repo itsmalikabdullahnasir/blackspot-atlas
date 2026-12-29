@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { Explorer } from "@/components/Explorer";
+import { PUNJAB_2025, blackSpots, count, coverage, crashes, day, firstDay, lastDay, total } from "@/lib/data";
+
+function Arrow() {
+  return <svg viewBox="0 0 24 24" className="size-7 shrink-0 md:size-9" aria-hidden="true"><path d="M12 21V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="3.6" /></svg>;
+}
+
+export default function Page() {
+  const worst = blackSpots.slice(0, 3);
+  const rows = crashes.map((c) => ({
+    lon: c.lon, lat: c.lat, deaths: c.deaths, injuries: c.injuries, date: c.date, province: c.province, road: c.road, vehicles: c.vehicles, rough: c.precision !== "spot",
+    title: `${c.place}${c.road ? `, ${c.road}` : ""}`,
+    text: `${day(c.date)}: ${c.deaths ? `${c.deaths} killed` : "no deaths reported"}${c.injuries ? `, ${c.injuries} hurt` : ""}`,
+  }));
+  const spots = blackSpots.map((s) => ({ lon: s.lon, lat: s.lat, slug: s.slug, crashes: s.crashes, province: s.province, road: s.road, title: `${s.place}${s.road ? `, ${s.road}` : ""}`, text: `${count(s.crashes, "crash", "crashes")}, ${s.deaths} killed` }));
+  return (
+    <>
+      <section className="dark overflow-hidden bg-tar text-chalk">
+        <div className="wrap grid gap-10 pb-12 pt-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+          <div>
+            <h1>Where Pakistan&apos;s roads keep killing</h1>
+            <p className="mt-6 max-w-xl text-xl text-[#d5d8dc]">
+              The news reported {crashes.length.toLocaleString("en")} crashes and {total(crashes).toLocaleString("en")} deaths from {day(firstDay)} to {day(lastDay)}. In {blackSpots.length} places, crashes happened again.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3"><a className="btn btn-paint" href="#map">Open the map</a><a className="btn btn-quiet hover:!bg-white/10" href="#worst">See the 20 worst</a></div>
+          </div>
+          <div className="relative pb-16">
+            <div className="absolute bottom-0 left-[14%] top-1/2 w-3.5 bg-[#8d9299]" /><div className="absolute bottom-0 right-[14%] top-1/2 w-3.5 bg-[#8d9299]" />
+            <ol className="gantry grid gap-1 p-6 md:p-8">
+              {worst.map((s) => (
+                <li key={s.id}>
+                  <Link href={`/spot/${s.slug}`} className="flex items-center gap-4 rounded-lg px-2 py-2.5 hover:bg-sign-2">
+                    <Arrow />
+                    <span className="min-w-0 flex-1"><span className="block text-2xl font-bold leading-tight md:text-[2rem]">{s.place}</span><span className="text-lg text-[#cfe9dc]">{s.road ?? s.district}</span></span>
+                    <span className="text-right"><span className="block text-3xl font-black leading-none md:text-[2.6rem]">{s.deaths}</span><span className="text-[#cfe9dc]">killed</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <div className="lane" />
+      </section>
+
+      <Explorer rows={rows} spots={spots} />
+
+      <section id="worst" className="wrap scroll-mt-6 pt-20">
+        <h2>The 20 worst stretches</h2>
+        <p className="mt-4 max-w-2xl text-lg text-soft">Each stone marks one kilometre of road where at least two crashes were reported within 3 km. They are ranked by how often crashes happened and how many people died.</p>
+        <ol className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
+          {blackSpots.slice(0, 20).map((s) => (
+            <li key={s.id} className="grid">
+              <Link href={`/spot/${s.slug}`} className="stone">
+                <span>{s.road && s.road.length < 9 ? s.road : <span className="text-base leading-tight">{s.road ?? "Local road"}</span>}</span>
+                <span className="grid content-start gap-1 px-4 pb-5 pt-4 text-center">
+                  <span className="text-lg font-extrabold leading-tight">{s.rank}. {s.place}</span>
+                  <span className="text-soft">{s.district}</span>
+                  <span className="mt-2 text-[2.6rem] font-black leading-none text-stop">{s.deaths}</span>
+                  <span>killed in {count(s.crashes, "crash", "crashes")}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="wrap pt-24">
+        <div className="grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <h2>Most deaths never reach this map</h2>
+            <p className="mt-5 text-lg">In 2025, Rescue 1122 counted <strong>{PUNJAB_2025.deaths.toLocaleString("en")}</strong> road deaths in Punjab (<a className="underline" href={PUNJAB_2025.url}>The Express Tribune</a>). The reports we could read and place hold <strong>{coverage.deaths.toLocaleString("en")}</strong> of them, or {coverage.share.toFixed(0)}%.</p>
+            <p className="mt-4 text-lg">Newspapers favour big crashes, highways and big cities. An empty road here is not a safe road. It may only be a road nobody wrote about.</p>
+          </div>
+          <div className="rounded-xl bg-tar p-6 text-chalk" role="img" aria-label={`${coverage.share.toFixed(0)} percent of Punjab's 2025 road deaths are on this map`}>
+            <div className="grid grid-cols-10 gap-1.5">
+              {Array.from({ length: 100 }, (_, i) => <i key={i} className={`aspect-square rounded-full ${i < Math.round(coverage.share) ? "bg-paint" : "bg-[#565b62]"}`} />)}
+            </div>
+            <p className="mt-4 text-[#d5d8dc]">Each dot is 1% of Punjab&apos;s road deaths in 2025. Yellow ones are on this map.</p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
