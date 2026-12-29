@@ -1,6 +1,6 @@
 {
  "articles": 50,
- "by": "Labels were made by an AI assistant that read each article before seeing the rules' answers. No person has checked them yet.",
+ "by": "Labels were made by an AI assistant that read each article before seeing the rules' answers. No person has checked them yet. The faults this check showed were fixed afterwards, and the score was not measured again.",
  "fields": [
   {
    "name": "Is it a road crash in Pakistan?",

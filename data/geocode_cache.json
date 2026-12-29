@@ -1,0 +1,2657 @@
+{
+"aamri|68.4,25.4": null,
+"abdul jabbar|73.2,35.4": null,
+"abdul qadir abbassi|68.3,25.4": null,
+"abdul razzaq|72.3,30.0": null,
+"abdullah center|68.3,25.4": null,
+"abdullah college|67.0,24.9": [
+66.99167,
+24.85674,
+"amenity"
+],
+"abdullah gul interchange|74.3,31.6": [
+74.42625,
+31.53969,
+"highway"
+],
+"abidabad|67.0,24.9": [
+66.97564,
+24.91439,
+"highway"
+],
+"abu wala|73.1,30.7": null,
+"adam wahan|71.6,29.5": [
+71.64517,
+29.46708,
+"railway"
+],
+"adda 14 p|71.9,30.3": null,
+"adda barah mile|71.9,30.4": null,
+"adda bhagal chow azam|71.2,31.0": null,
+"adda chakliyar|72.2,29.8": null,
+"adda dawar|73.0,31.7": null,
+"adda fitna|73.1,30.3": null,
+"adda garmani|71.0,30.5": null,
+"adda hafizabad|70.9,31.0": null,
+"adda juggi|72.5,35.1": null,
+"adda kameer|72.7,30.2": null,
+"adda mastpur|71.9,30.4": null,
+"adda nasirabad|71.0,30.5": null,
+"adda pakkewala|72.1,30.8": null,
+"adda qaim|72.3,31.3": null,
+"adda qasim bagh|71.9,30.3": null,
+"adda rukne baad|71.2,31.0": null,
+"adda shaukatabad|72.5,35.1": null,
+"adiala road|73.0,33.5": [
+73.06308,
+33.58532,
+"highway"
+],
+"agha khan|67.1,24.8": [
+67.02314,
+24.86844,
+"amenity"
+],
+"aghaz lahore bridge|74.3,31.6": null,
+"agriculture|72.7,30.5": null,
+"ahmadpur east|70.7,28.6": null,
+"ahmadpur east|71.7,29.4": [
+71.25523,
+29.1519,
+"railway"
+],
+"ahmed|73.0,31.7": [
+72.91191,
+31.63908,
+"place"
+],
+"ahsanabad|67.0,24.9": [
+67.11277,
+25.0021,
+"place"
+],
+"aimenabad|73.4,33.9": null,
+"airport|73.1,31.4": [
+72.99181,
+31.36655,
+"aeroway"
+],
+"akhri mint stop|74.3,31.6": null,
+"akhri minute stop|74.3,31.6": null,
+"aktobe|72.1,31.2": null,
+"al asif square|67.0,24.9": [
+67.08992,
+24.94974,
+"building"
+],
+"al fareed town|71.7,29.4": null,
+"al jannat|67.4,24.9": [
+67.0769,
+24.90395,
+"landuse"
+],
+"ali nawaz|73.4,33.9": [
+73.08195,
+33.61732,
+"highway"
+],
+"allah ditta|71.5,30.2": null,
+"allah waraya chowk|71.9,29.6": null,
+"alpurai banjar|72.7,34.8": null,
+"alpurai lilownai road|72.7,34.8": null,
+"alpurai|71.5,33.7": null,
+"alpurai|72.6,34.9": [
+72.64402,
+34.90395,
+"place"
+],
+"alpurai|72.7,34.8": [
+72.64402,
+34.90395,
+"place"
+],
+"alpuri main road|72.7,34.8": null,
+"alpuri of shangla|72.7,34.8": null,
+"alpuriroad|72.6,34.9": null,
+"alpuri|72.7,34.8": [
+72.69683,
+34.95398,
+"boundary"
+],
+"ambela link road|72.7,34.9": null,
+"ambiri kala chowk|71.1,33.1": null,
+"amjad umar|71.5,30.2": null,
+"amri bridge|68.4,25.4": null,
+"ansari sugar mills|68.8,24.7": null,
+"anum araian|68.4,26.2": null,
+"arif wala road|73.1,30.3": [
+73.07464,
+30.29376,
+"amenity"
+],
+"arifwala road|72.7,30.2": [
+72.91768,
+30.36781,
+"highway"
+],
+"arifwala road|73.1,30.3": [
+72.91023,
+30.39244,
+"highway"
+],
+"ashraf shah|72.3,30.0": [
+72.11059,
+29.75513,
+"railway"
+],
+"ata muhammad|70.1,28.3": null,
+"athaal chowk|73.1,33.7": null,
+"athal chowk|73.1,33.7": null,
+"attock sanjwal road|72.4,33.8": [
+72.43373,
+33.80263,
+"highway"
+],
+"autobahn|68.4,25.4": [
+68.34896,
+25.37499,
+"highway"
+],
+"autokhel|71.4,34.4": null,
+"awan chowk|71.5,30.2": [
+71.93197,
+30.28636,
+"junction"
+],
+"awan market|74.3,31.6": [
+74.36167,
+31.43405,
+"highway"
+],
+"ayesha|71.9,30.3": [
+71.50409,
+30.26841,
+"highway"
+],
+"azad jammu|73.4,33.9": [
+73.81514,
+34.04799,
+"place"
+],
+"azad jammu|73.9,33.9": [
+73.81514,
+34.04799,
+"place"
+],
+"azad patan girari bridge|73.4,33.6": null,
+"azad pattan|73.4,33.6": [
+73.6023,
+33.73174,
+"highway"
+],
+"azad pattan|73.8,33.9": [
+73.6023,
+33.73174,
+"highway"
+],
+"aziz bhatti town|72.7,32.1": [
+72.65339,
+32.10935,
+"place"
+],
+"aziz cross chowk|74.2,32.2": null,
+"aziz farm|70.9,31.0": null,
+"azlan|68.4,26.2": null,
+"bab e khyber|71.1,34.0": [
+71.45494,
+33.99021,
+"highway"
+],
+"bab e khyber|71.6,34.0": [
+71.45494,
+33.99021,
+"highway"
+],
+"baba g kandow|72.5,34.4": null,
+"babuza interchange|72.5,35.2": null,
+"babuzai interchange|72.5,35.2": null,
+"babuzu interchange|72.5,35.2": null,
+"bachri chowrangi|68.4,26.2": null,
+"badr commercial|67.0,24.9": null,
+"badrang|66.8,29.8": null,
+"baghbanpura|74.3,31.6": [
+74.37077,
+31.57944,
+"railway"
+],
+"baguchiwala|72.2,29.8": null,
+"bahawalpur road|71.7,29.4": [
+71.62713,
+29.54812,
+"highway"
+],
+"bahria town phase 8|73.1,33.6": [
+73.08726,
+33.50127,
+"place"
+],
+"baidi mor|73.4,31.3": null,
+"bailey baba pagodi|72.7,34.8": null,
+"bairan gali khari|73.2,34.1": null,
+"bakhtiarabad|67.9,29.6": null,
+"bakkhar jamali stop|68.3,26.5": null,
+"baldia lucky charhai|67.0,24.9": null,
+"baldia raise town|67.0,24.9": null,
+"baldia town|67.0,24.9": [
+66.96139,
+24.91878,
+"boundary"
+],
+"balkasar interchange|72.9,32.9": [
+72.68409,
+32.93948,
+"highway"
+],
+"baloch colony bridge|67.0,24.9": null,
+"baloch colony|67.0,24.9": [
+67.24575,
+24.83242,
+"place"
+],
+"bandi|68.4,26.2": null,
+"bangla hidayat|70.3,29.1": null,
+"bannu road|70.4,32.2": [
+70.8833,
+31.89568,
+"highway"
+],
+"barakahu|73.1,33.7": null,
+"barikot|72.5,35.2": null,
+"barrier no 2|73.1,33.6": null,
+"basira bypass|71.2,30.1": null,
+"basol|62.5,25.4": null,
+"basti aima|71.8,30.0": null,
+"basti danga|71.2,30.1": null,
+"basti gulabi|71.5,30.2": null,
+"basti kalrowali|71.2,30.1": null,
+"basti malana|70.6,29.9": null,
+"behkri stop|73.1,33.6": null,
+"bele baba paghori|72.7,34.8": null,
+"bhara kahu|73.1,33.7": [
+73.18549,
+33.73807,
+"place"
+],
+"bharakahu|73.1,33.7": null,
+"bhuana|73.0,31.7": null,
+"bhulwal darbar|72.7,32.1": null,
+"bilal chow rangi|67.0,24.9": null,
+"bilawal brohi|67.9,27.4": null,
+"bismillah chowk|73.3,30.0": null,
+"bismillah cng|68.3,25.4": null,
+"bismillah cng|68.9,27.7": [
+68.50018,
+27.27804,
+"amenity"
+],
+"block 18 of gulistan i jauhar|67.0,24.9": [
+67.15218,
+24.93572,
+"boundary"
+],
+"board|72.6,34.9": null,
+"board|72.7,34.8": null,
+"bogari shakh|68.1,26.8": null,
+"bolan|67.7,29.5": [
+67.71056,
+29.29704,
+"boundary"
+],
+"bolan|67.9,27.4": null,
+"boot seri|72.0,34.2": null,
+"borrana|72.2,29.8": null,
+"bosan road|71.5,30.2": [
+71.52569,
+30.33884,
+"highway"
+],
+"brahma interchange|72.8,33.7": [
+72.70435,
+33.74396,
+"highway"
+],
+"brahma interchange|73.1,33.6": [
+72.70435,
+33.74396,
+"highway"
+],
+"bregat kor speen jamat|71.4,34.4": null,
+"broken stop|73.0,31.7": null,
+"bucheri road daur|68.3,26.5": null,
+"buchiana jaranwala road|73.4,31.3": [
+73.55786,
+31.42144,
+"highway"
+],
+"budh bher|71.6,34.0": null,
+"burewala|68.3,26.5": null,
+"burjian stop|73.0,31.7": null,
+"burjian|73.0,31.7": null,
+"ca gold|74.3,32.0": null,
+"canal road|73.1,31.4": [
+73.19406,
+31.43061,
+"highway"
+],
+"canal road|74.3,31.6": [
+74.32688,
+31.51947,
+"highway"
+],
+"capital smart|73.1,33.6": [
+72.85876,
+33.44078,
+"landuse"
+],
+"cattle colony|67.0,24.9": [
+67.07351,
+24.91412,
+"leisure"
+],
+"central kurram|70.3,33.7": [
+70.53178,
+33.70249,
+"boundary"
+],
+"chachi mohallah|73.1,33.6": [
+72.61359,
+33.88836,
+"place"
+],
+"chadiyala khurd|73.4,33.9": null,
+"chagai of balochistan|64.7,29.4": null,
+"chak 111 adda|72.5,35.1": null,
+"chak 120 wb|72.2,29.8": [
+72.31083,
+29.9553,
+"highway"
+],
+"chak 156|72.7,30.2": [
+73.11471,
+30.30677,
+"place"
+],
+"chak 217|72.7,30.2": [
+73.11471,
+30.30677,
+"place"
+],
+"chak 22 shumali|72.7,32.1": null,
+"chak 301 gb|72.5,31.0": [
+72.90969,
+31.05948,
+"landuse"
+],
+"chak 7 wb|72.3,30.0": [
+72.31083,
+29.9553,
+"highway"
+],
+"chak 75|72.5,35.1": null,
+"chak jhumra|73.1,31.4": [
+73.1838,
+31.57067,
+"place"
+],
+"chak no 103 jb barna|73.2,31.6": null,
+"chak no 103 phalaiwala|73.3,31.5": null,
+"chak no 103|73.2,31.6": [
+73.28283,
+31.69611,
+"landuse"
+],
+"chak no 117 tda|71.2,30.1": null,
+"chak no 133 sb|72.7,32.1": null,
+"chak no 15 wala phatak|71.9,30.3": null,
+"chak no 168|70.9,31.0": [
+71.1413,
+31.04204,
+"highway"
+],
+"chak no 171 tda|71.2,30.1": null,
+"chak no 268 jb|72.6,30.9": [
+72.86227,
+31.35415,
+"landuse"
+],
+"chak no 28 adda katcha khoh|71.9,30.3": null,
+"chak no 28 katcha khoh|71.9,30.3": null,
+"chak no 412 gb|73.1,31.4": [
+73.48045,
+31.38293,
+"landuse"
+],
+"chak no 412 gb|73.4,30.8": [
+73.00088,
+31.00407,
+"landuse"
+],
+"chak no 534 gb|74.3,31.6": null,
+"chak no 54 gb|73.1,31.4": [
+73.50546,
+31.40985,
+"landuse"
+],
+"chak no 64 gb|73.1,33.6": null,
+"chak no 684 gb jaranwala|73.4,31.3": [
+73.48138,
+31.44914,
+"landuse"
+],
+"chak no 71 nb|72.4,32.3": [
+72.52923,
+32.14121,
+"landuse"
+],
+"chak no 75 jb|72.3,31.3": [
+72.80973,
+31.364,
+"landuse"
+],
+"chak no|70.9,31.0": [
+71.14006,
+31.04274,
+"amenity"
+],
+"chak no|71.2,30.1": [
+71.65273,
+30.04111,
+"place"
+],
+"chak no|73.9,31.0": [
+73.44428,
+31.33144,
+"landuse"
+],
+"chakri road chahan stop|70.3,28.4": null,
+"chandka hospital larkana|67.9,27.4": null,
+"chani syedaan|72.9,32.5": null,
+"charbagh adu|72.5,35.2": null,
+"charkum|72.1,35.3": null,
+"charsadda road|71.7,34.1": [
+71.57464,
+34.0262,
+"highway"
+],
+"chaubara|71.2,31.0": [
+71.508,
+30.90652,
+"place"
+],
+"chawal godown|67.0,24.9": null,
+"chenab bridge|71.2,30.1": null,
+"chhapri|70.9,32.6": null,
+"chhilat nagar|74.3,35.9": null,
+"chhitanian chowk|72.5,35.1": null,
+"chhota gate|67.0,24.9": null,
+"chichawatni road|72.7,30.5": [
+72.69548,
+30.53988,
+"highway"
+],
+"chilyana|73.9,33.9": null,
+"chiniot road adda pathankot|73.0,31.7": null,
+"chiniot road|73.0,31.7": [
+72.98342,
+31.73095,
+"railway"
+],
+"chinioti mor|72.3,31.3": null,
+"chohar majra mor ghulam muhammad abad|67.1,24.9": null,
+"chorangi|67.0,24.9": [
+67.13374,
+24.84128,
+"landuse"
+],
+"chota sahiwal|72.7,32.1": null,
+"chowbara|70.9,31.0": null,
+"chowk qurashi|71.2,30.1": [
+70.97128,
+30.29877,
+"highway"
+],
+"chowk sandila|71.0,29.9": null,
+"chowk sarwar shaheed|70.9,31.0": [
+71.39129,
+30.55221,
+"highway"
+],
+"chowk sarwar shaheed|71.0,30.5": [
+71.23002,
+30.58101,
+"highway"
+],
+"chowki bhagat|72.7,32.1": null,
+"chowki bhagat|72.9,32.0": null,
+"chungi no 5|72.7,30.2": null,
+"chungi no|72.7,30.2": null,
+"civil lines|73.1,33.6": [
+73.066,
+33.59038,
+"place"
+],
+"clifton|67.0,24.9": [
+67.02624,
+24.81906,
+"boundary"
+],
+"coastal highway|64.6,25.2": [
+65.09178,
+25.43291,
+"highway"
+],
+"colonel sher khan interchange|71.6,34.0": null,
+"constable osama ali gujar|71.1,29.2": null,
+"crown palace marquee|73.1,31.4": null,
+"d chowk|73.1,33.7": [
+73.09345,
+33.72928,
+"highway"
+],
+"dabsar nawagai|72.5,35.2": null,
+"dadu bypass|67.8,26.7": [
+67.72412,
+26.33407,
+"highway"
+],
+"dadu mor|71.2,30.1": null,
+"dahnd|71.1,34.0": null,
+"dalkay sadhray stop|74.9,32.3": null,
+"dana sar|69.4,31.3": null,
+"dana sar|73.1,33.7": null,
+"danasar|69.4,31.3": null,
+"danasar|70.9,31.8": null,
+"dani adda|71.0,29.9": null,
+"daraban|70.9,31.8": [
+70.77813,
+31.82298,
+"highway"
+],
+"darazinda|70.9,31.8": null,
+"darbar mor|72.7,32.8": null,
+"darbar mor|74.5,32.5": null,
+"darbi|67.7,29.5": null,
+"darbi|67.9,29.2": null,
+"dareeji|68.3,25.4": null,
+"darmai landi cham|72.5,35.2": null,
+"darra|71.4,33.6": [
+71.50382,
+33.22362,
+"place"
+],
+"darwazgai|71.4,34.4": null,
+"dasti pul|70.6,30.0": null,
+"dawood chorangi|67.0,24.9": [
+67.20719,
+24.85038,
+"junction"
+],
+"dawood goth|67.0,24.9": [
+66.94672,
+24.94815,
+"place"
+],
+"defence housing authority|67.0,24.9": [
+67.04929,
+24.82024,
+"leisure"
+],
+"defence library|67.0,24.9": [
+67.06541,
+24.79407,
+"amenity"
+],
+"defence morr|67.0,24.9": null,
+"defence mor|67.0,24.9": [
+67.07369,
+24.8337,
+"junction"
+],
+"defence phase 2|67.0,24.9": [
+67.0516,
+24.78679,
+"building"
+],
+"defence phase 6|67.0,24.9": [
+67.04868,
+24.81686,
+"building"
+],
+"defence phase 6|74.3,31.6": [
+74.43938,
+31.47033,
+"building"
+],
+"defence turning|67.1,24.8": null,
+"defence|67.1,24.8": [
+67.06302,
+24.83285,
+"boundary"
+],
+"defence|74.3,31.6": [
+74.54742,
+31.53344,
+"waterway"
+],
+"depalpur of okara|73.8,30.7": null,
+"depalpur road|73.4,30.3": [
+73.44831,
+30.80888,
+"highway"
+],
+"depalpur road|73.7,30.7": [
+73.44831,
+30.80888,
+"highway"
+],
+"dera ghazi khan road|71.2,30.1": [
+70.76655,
+30.06067,
+"highway"
+],
+"dera muhammadi|71.2,30.1": [
+71.48455,
+30.14736,
+"place"
+],
+"dera quetta road|70.6,30.0": null,
+"dewan sahib|72.7,30.2": null,
+"dewna mandi stop|74.1,32.6": null,
+"dg khan road|71.2,30.1": null,
+"dha karachi|67.0,24.9": [
+67.45557,
+25.01402,
+"place"
+],
+"dha phase vi|67.0,24.9": [
+67.06776,
+24.81302,
+"amenity"
+],
+"dhadar landhi|64.7,29.4": null,
+"dhadar|67.9,29.2": [
+67.65199,
+29.47423,
+"place"
+],
+"dhesian|73.4,31.3": null,
+"dhori adda|70.9,31.0": null,
+"dijkot road|73.1,31.4": [
+73.07285,
+31.4073,
+"highway"
+],
+"dinpur road|71.9,30.3": null,
+"dipalpur|73.4,30.8": [
+73.65137,
+30.66918,
+"place"
+],
+"dokiya wah mere|68.5,25.1": null,
+"dolphin chowk|73.1,33.6": null,
+"dua batool|68.5,27.4": null,
+"dumper rickshaw|67.0,24.9": null,
+"dur muhammad goth|67.0,24.9": [
+67.28596,
+24.8604,
+"place"
+],
+"durri adda stop|72.3,31.3": null,
+"duti mori|68.3,26.1": null,
+"eminabad road|74.3,32.0": [
+74.28203,
+32.01036,
+"highway"
+],
+"emporium mall|74.3,31.6": [
+74.26585,
+31.46683,
+"landuse"
+],
+"faisalabad road bypass|73.0,31.7": [
+73.10887,
+31.5041,
+"highway"
+],
+"faisalabad road|72.3,31.3": [
+72.35885,
+31.27961,
+"highway"
+],
+"faiz ganj|68.8,27.5": null,
+"faizabad|72.7,34.8": null,
+"faqeerwali|73.3,30.0": null,
+"faqirwali road|73.0,29.5": [
+72.99106,
+29.43064,
+"highway"
+],
+"farhan wali|73.2,35.4": null,
+"farooqi check post|72.9,33.9": null,
+"farooqia|72.9,34.0": [
+73.07377,
+33.7238,
+"landuse"
+],
+"fatehki|73.7,32.1": null,
+"fatehpur karor road|72.5,35.1": null,
+"fatehpur road|72.5,35.1": null,
+"fatehpur|70.9,31.0": [
+71.38823,
+31.16512,
+"highway"
+],
+"fauji fertilizer company mirpur mathelo|69.6,28.0": [
+69.58184,
+28.02465,
+"man_made"
+],
+"federal b|67.0,24.9": [
+67.06896,
+24.92565,
+"building"
+],
+"ferozepur road|74.3,31.6": [
+74.29352,
+31.54797,
+"highway"
+],
+"finance|67.9,27.4": null,
+"fine house|67.0,24.9": null,
+"future mor|67.0,24.9": [
+67.20204,
+24.85503,
+"tourism"
+],
+"gadap town|67.9,24.7": null,
+"gadap|67.0,24.9": [
+67.33122,
+25.08411,
+"place"
+],
+"gagoo mandi|72.7,30.2": null,
+"galiyat|73.4,33.9": null,
+"gandao|70.3,33.7": [
+70.31046,
+33.88602,
+"waterway"
+],
+"gandi parana adda|72.5,35.2": null,
+"garari bridge|73.4,33.6": null,
+"gattwala underpass|73.1,31.4": null,
+"ghalanai|71.4,34.4": [
+71.39962,
+34.32303,
+"place"
+],
+"ghazi ghat toll plaza multan|70.6,30.0": null,
+"ghazi interchange|72.4,33.8": [
+72.54821,
+33.88858,
+"highway"
+],
+"ghebian|72.9,34.0": null,
+"ghoni|68.8,24.7": null,
+"ghoray nakkah curve|73.9,34.7": null,
+"ghulam ali|72.3,31.3": null,
+"ghulam haider|67.0,30.2": null,
+"ghulam hussain|72.2,29.8": null,
+"gilani flyover|71.5,30.2": null,
+"gilani|73.1,31.4": null,
+"gilgit baltistan|73.4,36.3": [
+73.70327,
+36.22602,
+"waterway"
+],
+"gilgit baltistan|74.2,35.5": [
+74.31404,
+35.92081,
+"place"
+],
+"gogran|71.7,29.4": null,
+"gojra stop|74.4,32.3": null,
+"golf club|73.1,33.6": [
+73.07788,
+33.57052,
+"leisure"
+],
+"government boys degree college hasilpur|72.6,29.7": null,
+"government girls high school 35 m|71.6,29.5": null,
+"government postgraduate college|71.5,30.2": null,
+"grain market|74.1,32.6": [
+74.18601,
+32.1674,
+"shop"
+],
+"grand trunk|71.5,30.2": null,
+"grid station|70.6,30.0": null,
+"gt raod|72.7,30.5": null,
+"gt road|70.1,28.3": null,
+"gt road|73.1,33.6": [
+72.83834,
+33.64482,
+"highway"
+],
+"gulistan e jauhar flyover|67.0,24.9": [
+67.11618,
+24.90097,
+"highway"
+],
+"gulistan e johar|67.0,24.9": [
+67.13079,
+24.92183,
+"boundary"
+],
+"gulistan i jauhar|67.0,24.9": [
+67.15218,
+24.93572,
+"boundary"
+],
+"gulistan i jauhar|67.1,24.9": [
+67.12709,
+24.9083,
+"boundary"
+],
+"gullan hatti|71.7,29.4": null,
+"gulshan e hadeed link road toll plaza|67.0,24.9": null,
+"gulshan e hadeed|67.0,24.9": [
+67.36005,
+24.87,
+"boundary"
+],
+"gulshan e jadeed|67.0,24.9": [
+67.13865,
+24.93547,
+"shop"
+],
+"gulshan i maymar|67.0,24.9": [
+67.13228,
+25.02089,
+"boundary"
+],
+"gulshan iqbal|67.0,24.9": [
+67.09359,
+24.90646,
+"boundary"
+],
+"gulzar chowk|72.9,29.8": null,
+"gumbat bypass|71.4,33.6": null,
+"habib ullah|70.3,29.1": null,
+"hala chowk|72.9,34.0": null,
+"hala link road|68.4,25.6": null,
+"halal hotel|67.2,25.1": null,
+"halimzai|71.4,34.4": null,
+"haq chaar yaar|70.8,29.5": null,
+"haq chaar yaar|71.2,30.1": null,
+"harbanspura canal road|74.3,31.6": [
+74.45616,
+31.5774,
+"highway"
+],
+"harbanspura|74.3,31.6": [
+74.42525,
+31.57512,
+"place"
+],
+"hariawala chowk|74.1,32.6": null,
+"haroonabad|73.3,30.0": [
+73.13306,
+29.61188,
+"railway"
+],
+"hasan ali|71.7,29.4": null,
+"hasan sawali|71.5,30.2": null,
+"hasan square|67.0,24.9": [
+67.07252,
+24.9007,
+"junction"
+],
+"hasilpur|71.7,29.4": [
+71.81239,
+29.40188,
+"highway"
+],
+"haveli koranga|71.9,30.4": null,
+"haveli korang|71.9,30.4": null,
+"havelian interchange|74.3,32.8": null,
+"hazara|73.0,34.0": [
+73.15387,
+33.88826,
+"place"
+],
+"hbl bank|74.5,32.5": [
+74.05806,
+32.58175,
+"amenity"
+],
+"head laskani|70.8,29.5": null,
+"head panjnad road|70.9,29.4": null,
+"head panjnad|70.9,29.4": null,
+"headquarters|70.9,31.0": null,
+"headquarters|72.5,35.1": null,
+"headquarters|73.4,31.3": null,
+"helpline|72.6,29.7": null,
+"hesco|67.8,25.2": null,
+"honki|71.9,34.8": null,
+"horizon|71.6,30.5": null,
+"housing|72.7,30.2": null,
+"hub river|67.0,24.9": [
+66.89181,
+25.01571,
+"waterway"
+],
+"hudd goth|62.5,25.4": null,
+"hyderabad bypass|68.3,25.4": [
+68.36019,
+25.43693,
+"highway"
+],
+"ichra flyover|74.3,31.6": null,
+"ichra|74.3,31.6": [
+74.31744,
+31.5331,
+"highway"
+],
+"ilyas mosque|67.0,25.0": [
+66.97079,
+24.91436,
+"amenity"
+],
+"imdad khaskheli|68.3,26.1": null,
+"indus highway|69.2,28.2": [
+69.12251,
+28.17666,
+"highway"
+],
+"indus highway|70.3,29.1": [
+70.52993,
+29.53005,
+"highway"
+],
+"indus river|73.2,35.4": null,
+"indus way|68.3,25.4": null,
+"indus|67.8,26.7": [
+67.87619,
+26.66529,
+"waterway"
+],
+"indus|68.1,26.0": [
+68.28652,
+25.53778,
+"highway"
+],
+"islamabad murree expressway|73.1,33.7": [
+73.31883,
+33.81466,
+"highway"
+],
+"islamabad peshawar motorway|73.1,33.7": null,
+"ismaila interchange|72.5,34.1": null,
+"jahan khan bus stop|68.9,27.7": null,
+"jahanian|71.9,30.3": [
+71.81281,
+30.04233,
+"railway"
+],
+"jail road|74.3,31.6": [
+74.33941,
+31.53668,
+"highway"
+],
+"jalb cng|68.3,26.5": null,
+"jam sadiq bridge|67.0,24.9": [
+67.08935,
+24.83278,
+"highway"
+],
+"jamaldin wali road|70.1,28.3": [
+70.11991,
+28.32497,
+"highway"
+],
+"jamali bridge|67.0,24.9": null,
+"jamali bridge|67.2,24.9": null,
+"jambal canal|73.9,31.0": null,
+"jamia farooqia madrassa|67.0,24.9": null,
+"jand phatak|72.0,33.4": null,
+"jand phatak|73.1,33.6": null,
+"jaranwala interchange|70.9,29.1": null,
+"jaranwala road|73.4,31.3": [
+73.12215,
+31.40634,
+"highway"
+],
+"jaranwala saddar|74.3,31.6": null,
+"jaranwala|73.1,33.6": null,
+"jatoi|71.2,30.1": [
+70.87769,
+29.59929,
+"boundary"
+],
+"jawan bangla|71.2,30.1": null,
+"jawan bangla|71.6,30.5": null,
+"jhalwala bridge|73.4,31.3": null,
+"jhang road|71.2,30.1": [
+71.19205,
+30.09269,
+"highway"
+],
+"jhang road|72.3,31.3": [
+72.74776,
+31.32901,
+"highway"
+],
+"jhangar mahra|71.2,30.1": null,
+"jhangi wala|71.7,29.4": null,
+"jhangra road|71.7,29.4": null,
+"jhok mor|73.4,31.3": null,
+"jhumra road|73.0,31.7": [
+72.98836,
+31.71395,
+"highway"
+],
+"jijal gloz banda|73.2,35.4": null,
+"jijal nallah|73.2,35.4": null,
+"jitoi|71.2,30.1": null,
+"jogi mor|69.2,25.3": null,
+"johar mor|67.0,24.9": [
+67.11335,
+24.90447,
+"highway"
+],
+"juggi adda|72.5,35.1": null,
+"junaid|68.3,26.5": null,
+"kabirwala road|71.9,30.3": [
+71.86501,
+30.40449,
+"highway"
+],
+"kabirwala|71.9,30.3": [
+71.86928,
+30.40337,
+"place"
+],
+"kaghan lari|73.2,34.3": null,
+"kahna nau|74.8,32.3": null,
+"kahna|74.3,31.6": [
+74.35762,
+31.37263,
+"highway"
+],
+"kahna|74.8,32.3": null,
+"kahrayi|73.7,33.1": null,
+"kala pul|67.1,24.8": [
+67.05363,
+24.85038,
+"amenity"
+],
+"kalanch wala|71.7,29.4": null,
+"kallar kahar|74.5,32.5": null,
+"kallar wali|70.8,29.5": null,
+"kamoka|71.2,30.1": null,
+"kamran shafiq|73.5,34.4": null,
+"kandan bypass|68.6,28.0": null,
+"kandiaro|68.1,26.8": [
+68.21035,
+27.05946,
+"place"
+],
+"kandi|68.4,26.2": null,
+"kando|73.2,35.4": null,
+"karachi quetta highway|66.7,25.8": null,
+"karachi road|70.9,29.4": [
+71.15169,
+29.22287,
+"amenity"
+],
+"karachi university|67.1,24.9": [
+67.12062,
+24.94373,
+"amenity"
+],
+"karachitraffic|69.2,25.3": null,
+"karakoram highway|73.2,35.4": [
+73.69695,
+35.52575,
+"highway"
+],
+"karakoraum|74.3,35.9": null,
+"karapa|71.1,34.0": null,
+"karim bakhsh|71.5,30.2": null,
+"karimabad bridge|67.0,24.9": [
+67.05365,
+24.91441,
+"man_made"
+],
+"karnal sher khan interchange|71.1,34.0": null,
+"karnal sher khan interchange|73.1,33.7": null,
+"karol ghati|74.1,32.4": null,
+"karol ghati|74.3,31.6": null,
+"karor road|71.2,30.1": null,
+"karsaz|67.0,24.9": [
+67.09897,
+24.87782,
+"place"
+],
+"kasho khakhi|71.5,30.2": null,
+"kathore bridge|67.0,24.9": null,
+"kathore|67.0,24.9": [
+67.03587,
+24.9142,
+"building"
+],
+"keamari gate no 17|66.9,24.9": [
+66.98263,
+24.84762,
+"place"
+],
+"khaan naka|69.0,25.5": null,
+"khaan|69.0,25.5": null,
+"khadar|72.6,29.9": null,
+"khadkocha|66.8,29.8": null,
+"khairpur larkana|70.9,31.0": null,
+"khairpur nathan shah|67.8,26.7": [
+67.73479,
+27.09084,
+"place"
+],
+"khairpur tamewali|71.7,29.4": null,
+"khajut|73.1,33.6": null,
+"khajut|73.1,33.7": null,
+"khanewal road|71.9,30.3": [
+71.45471,
+30.19647,
+"highway"
+],
+"khanpur indus highway|68.6,28.0": [
+68.73009,
+28.00709,
+"highway"
+],
+"khanuana bypass chowk|73.1,31.4": null,
+"khatala stop|71.5,30.2": null,
+"khayaban e badr|67.0,24.9": null,
+"khayaban e bahr|67.0,24.9": null,
+"khayaban e ittehad|67.0,24.9": [
+67.07583,
+24.81712,
+"highway"
+],
+"khayaban e nishat|67.5,25.0": [
+67.05806,
+24.80027,
+"highway"
+],
+"khhaji wala|71.7,29.4": null,
+"khokhra stop|71.3,29.9": null,
+"khorwah chowk|68.8,24.7": null,
+"khoski|68.8,24.7": null,
+"khsano mori|69.0,25.5": null,
+"khudai adda|71.2,30.1": null,
+"khurrianwala makuana|73.1,31.4": null,
+"khurshees|68.4,25.4": null,
+"khushi muhammad|74.3,31.6": null,
+"khuzdar shahdadkot|66.6,27.8": null,
+"kinger pull|70.6,33.0": null,
+"kohinoor mills|73.1,33.6": [
+72.97573,
+33.62206,
+"amenity"
+],
+"kohsar|68.4,25.4": [
+68.36262,
+25.32902,
+"place"
+],
+"korangi crossing|67.0,24.9": [
+67.10317,
+24.82032,
+"highway"
+],
+"korangi dhai no|67.0,24.9": null,
+"korangi nasser jump|67.0,24.9": null,
+"korangi no4|67.1,24.8": null,
+"korangi the|67.0,24.9": [
+67.12118,
+24.82134,
+"office"
+],
+"kot addu road|71.0,30.5": [
+70.93699,
+30.9538,
+"highway"
+],
+"kot adu|71.5,30.2": [
+70.98203,
+30.44426,
+"landuse"
+],
+"kot ismail bridge|73.0,31.7": null,
+"kot khudaiyar|73.0,31.7": null,
+"kot lakhpat|74.3,31.6": [
+74.33826,
+31.46642,
+"place"
+],
+"kot sultan jaisal|70.9,31.0": null,
+"kotla musa khan|71.7,29.4": null,
+"kotri site|68.4,25.4": null,
+"kotri site|68.5,25.1": null,
+"kotri|68.3,25.4": [
+68.29826,
+25.36682,
+"railway"
+],
+"kundan chowrangi|68.6,28.0": null,
+"kunday wala bridge|71.7,29.4": null,
+"labar mor|71.5,30.2": null,
+"laddan|72.3,30.0": null,
+"lahore bridge|74.3,31.5": [
+74.33313,
+31.52156,
+"leisure"
+],
+"lahore defense phase 6|74.3,31.6": [
+74.46297,
+31.47908,
+"landuse"
+],
+"lahore karachi national highway|74.3,31.6": null,
+"lahore road|73.0,31.7": [
+73.10488,
+31.4495,
+"highway"
+],
+"lahore road|74.3,31.6": [
+74.77215,
+32.01677,
+"highway"
+],
+"lakhinpur stop|74.7,32.3": null,
+"lakhra|68.3,25.4": [
+68.14799,
+25.70947,
+"landuse"
+],
+"lal haveli qadirpur rawan|71.5,30.2": null,
+"lal mir|71.0,30.5": null,
+"lalian toll plaza|72.8,31.8": null,
+"landhi chorangi|67.0,24.9": [
+67.20719,
+24.85038,
+"junction"
+],
+"landhi no 6 chowrangi|69.2,25.3": null,
+"landhi shah latif town|67.0,24.9": [
+67.25246,
+24.84742,
+"building"
+],
+"landhi|67.0,24.9": [
+67.21189,
+24.85085,
+"railway"
+],
+"landi kotal|67.0,24.9": [
+67.05528,
+24.93695,
+"highway"
+],
+"landi|67.0,24.9": [
+67.05528,
+24.93695,
+"highway"
+],
+"langbar|72.7,34.8": [
+72.68743,
+34.80273,
+"highway"
+],
+"langra morr|73.2,34.1": null,
+"latifabad|68.3,25.4": [
+68.3629,
+25.36174,
+"highway"
+],
+"latif|67.0,24.9": [
+66.99872,
+24.85039,
+"landuse"
+],
+"latsaka super chowk|71.6,29.5": null,
+"liaqatabad no 10|67.0,24.9": [
+67.04593,
+24.9088,
+"shop"
+],
+"liaquatabad 10|67.0,24.9": [
+67.02777,
+24.90548,
+"office"
+],
+"liloni kas asharo|72.7,34.8": null,
+"location no 464|69.3,28.0": null,
+"lohkay pul|73.3,31.5": null,
+"loni kot|68.3,25.4": null,
+"lowari tunnel|71.8,35.9": [
+71.81372,
+35.35113,
+"highway"
+],
+"lower barian|73.4,33.9": null,
+"lower mohra|73.4,33.9": null,
+"lucky one mall|67.0,24.9": [
+67.08709,
+24.93229,
+"shop"
+],
+"lundianwala|73.1,31.4": null,
+"m 1 motorway|71.6,34.0": [
+72.02214,
+34.10728,
+"highway"
+],
+"m 2 motorway|72.4,33.8": [
+72.7684,
+33.27879,
+"highway"
+],
+"m 4 motorway|71.9,30.3": [
+71.96409,
+30.42365,
+"highway"
+],
+"m 5 motorway|71.5,30.2": [
+71.40659,
+30.07978,
+"highway"
+],
+"m 9 motorway|67.0,24.9": [
+67.10841,
+24.9645,
+"amenity"
+],
+"m 9 motorway|67.8,25.2": [
+67.96328,
+25.25665,
+"highway"
+],
+"machar colony|67.0,24.9": [
+66.9799,
+24.86294,
+"place"
+],
+"machar|72.6,34.9": [
+72.62438,
+34.91141,
+"place"
+],
+"machhiwal|72.3,30.0": null,
+"madani kanda|73.0,31.1": null,
+"madni kanda|73.0,31.1": null,
+"magri|73.2,34.1": null,
+"magsi chowk|67.1,24.9": [
+67.1555,
+24.92693,
+"landuse"
+],
+"mahmood gali|73.9,33.9": null,
+"mahmoodabad|67.0,24.9": [
+67.02929,
+24.9005,
+"highway"
+],
+"mahmoodabad|67.2,24.8": [
+67.02759,
+24.8991,
+"highway"
+],
+"mahota mohra|73.3,33.3": null,
+"maidan tirah|71.1,34.0": [
+70.74505,
+33.81342,
+"place"
+],
+"maidan tirah|71.5,33.9": null,
+"makhdoom pur interchange|71.9,30.3": null,
+"makhdoom pur road|71.9,30.3": [
+72.04564,
+30.44391,
+"highway"
+],
+"makhdoom|71.5,30.2": [
+71.49951,
+30.17951,
+"highway"
+],
+"makran coastal highway|62.5,25.4": [
+62.42471,
+25.24485,
+"highway"
+],
+"makran coastal highway|64.6,25.2": [
+64.7855,
+25.38845,
+"highway"
+],
+"makwana bypass|73.4,31.3": null,
+"malam jabba|72.5,35.2": [
+72.44235,
+34.81256,
+"shop"
+],
+"malir 15 bridge|67.0,24.9": [
+67.21119,
+24.85559,
+"highway"
+],
+"malir halt|67.0,24.9": [
+67.17455,
+24.88443,
+"railway"
+],
+"malir halt|67.2,24.9": [
+67.17455,
+24.88443,
+"railway"
+],
+"malir memon goth|67.0,24.9": [
+67.25161,
+24.92034,
+"boundary"
+],
+"malir nadi|67.0,24.9": [
+67.3106,
+24.94733,
+"waterway"
+],
+"man pump|71.0,30.5": null,
+"mana morr|72.7,30.2": null,
+"manchanabad road|73.0,29.5": null,
+"mandera toll plaza|73.3,33.3": null,
+"mandhali mor|71.6,29.5": null,
+"mangal bagh kandow|71.1,34.0": null,
+"mangal bagh kandow|71.5,33.9": null,
+"manghopir|67.0,24.9": [
+67.03112,
+24.99569,
+"boundary"
+],
+"manghopir|69.2,25.3": null,
+"manjahet|67.9,26.4": null,
+"manjhand|68.3,25.4": [
+68.22987,
+25.90127,
+"railway"
+],
+"mansoorabad|73.1,31.4": null,
+"manzoor brohi|68.8,27.5": null,
+"manzoor hussain|73.0,31.7": null,
+"manzoor|72.5,35.1": [
+72.64648,
+34.95725,
+"tourism"
+],
+"mao college|71.5,30.2": null,
+"mao college|74.3,31.6": [
+74.30291,
+31.56252,
+"amenity"
+],
+"marbel|73.7,33.1": null,
+"mari sahu|71.9,30.4": null,
+"maripur gate no 6|67.0,24.9": null,
+"maripur|67.0,24.9": [
+66.91293,
+24.88294,
+"amenity"
+],
+"masiari|73.4,33.9": null,
+"maskan chowrangi|67.0,24.9": [
+67.10527,
+24.935,
+"highway"
+],
+"masood park|71.7,34.1": null,
+"mata banda check post|73.2,35.4": null,
+"matli|68.8,24.7": [
+68.65413,
+25.03742,
+"railway"
+],
+"matni raheemabad|71.4,33.6": null,
+"matta aghwan|72.7,34.8": null,
+"matta banda|73.2,35.4": null,
+"mauripur road|67.0,24.9": [
+66.96392,
+24.87657,
+"highway"
+],
+"mauripur truck adda|67.0,24.9": null,
+"mazda bike|68.6,28.0": null,
+"mazedar haleem|67.0,24.9": [
+67.02325,
+24.86576,
+"shop"
+],
+"medical sciences|72.4,33.8": null,
+"medical sciences|73.1,33.7": [
+73.05253,
+33.70227,
+"amenity"
+],
+"mehmoodabad|67.0,24.9": [
+67.07301,
+24.85078,
+"landuse"
+],
+"mehran highway|68.3,26.5": [
+68.40539,
+26.25076,
+"highway"
+],
+"memon goth|67.0,24.9": [
+67.25161,
+24.92034,
+"boundary"
+],
+"metha khel|72.0,34.0": null,
+"metro bridge|67.0,24.9": null,
+"mian channu|71.9,30.3": [
+72.35505,
+30.43894,
+"place"
+],
+"miani forest|68.4,25.4": [
+68.39954,
+25.48697,
+"landuse"
+],
+"micro colony|68.9,27.7": null,
+"millat town|73.1,31.4": [
+73.10375,
+31.49231,
+"amenity"
+],
+"millennium mall|67.0,24.9": [
+67.11521,
+24.90152,
+"shop"
+],
+"mini bypass|72.7,30.2": null,
+"mir zada|71.4,34.4": null,
+"mita banda|73.2,35.4": null,
+"mithi badin|70.3,24.9": null,
+"mitro tibba sultanpur road|72.2,29.8": null,
+"mm road|70.9,31.0": [
+71.22422,
+30.86339,
+"highway"
+],
+"model town c|71.7,29.4": [
+71.66749,
+29.40596,
+"highway"
+],
+"mohalla razaabad|72.7,32.1": null,
+"mohallah chah tarahang|74.1,32.6": null,
+"mohammed ali|73.5,34.4": null,
+"mohra bara hotar|73.4,33.9": null,
+"mohra kalanwan|73.0,34.0": null,
+"mohra sharif|73.4,33.9": [
+73.42671,
+33.94579,
+"amenity"
+],
+"mohsin shah bridge|72.3,30.0": null,
+"mola khan|71.5,33.7": null,
+"mor khanda head|73.7,31.5": null,
+"morkah bridge|73.4,36.3": null,
+"moro bypass|68.0,26.7": null,
+"mosa virk|72.4,30.4": null,
+"motorway jaranwala|73.4,31.3": [
+73.57312,
+31.30501,
+"highway"
+],
+"motorway m 5|71.1,29.2": null,
+"motorway|71.6,34.0": [
+71.96477,
+34.10842,
+"highway"
+],
+"mubina town|67.0,24.9": [
+67.10845,
+24.8284,
+"building"
+],
+"mugalzhar|72.1,31.2": null,
+"muhabbat khan|74.4,32.3": null,
+"muhajir camp|71.9,34.6": [
+71.92857,
+34.49771,
+"place"
+],
+"muhammad|73.0,31.7": [
+73.0474,
+31.44542,
+"place"
+],
+"mujahid|73.1,33.6": null,
+"multan airport|72.6,29.7": [
+72.154,
+30.09009,
+"military"
+],
+"multan mianwali road|72.5,35.1": null,
+"multan road bypass|71.2,29.5": null,
+"multan road|71.5,30.2": [
+71.19481,
+30.07151,
+"highway"
+],
+"multan road|73.1,30.3": [
+73.42216,
+30.79302,
+"highway"
+],
+"munanzza|71.2,29.5": null,
+"munawar colony|73.0,33.5": null,
+"mundhali morr jalal pur pirwala road|71.6,29.5": null,
+"mundhali morr|71.6,29.5": null,
+"muradai stop|68.8,24.7": null,
+"murree expressway|73.1,33.6": [
+73.31883,
+33.81466,
+"highway"
+],
+"murree expressway|73.1,33.7": [
+73.31883,
+33.81466,
+"highway"
+],
+"murree road|73.1,33.6": [
+73.06505,
+33.61185,
+"highway"
+],
+"murree road|73.4,33.9": [
+73.06683,
+33.62211,
+"highway"
+],
+"murreeexpressway|73.1,33.6": null,
+"musharraf colony of karachi|67.0,24.9": null,
+"mushtaq|70.9,31.0": null,
+"mushtarka hotel|71.3,29.9": null,
+"muzaffarabad sher shah road|73.5,34.4": null,
+"nagan chorangi|67.0,24.9": [
+67.06664,
+24.96586,
+"amenity"
+],
+"nagori kanta|67.0,24.9": null,
+"nankana|73.7,31.5": [
+73.84932,
+31.43054,
+"boundary"
+],
+"narhand|72.1,35.3": null,
+"narwala road|67.1,24.9": null,
+"natha khan pull|67.0,24.9": null,
+"nati jeti|67.0,24.9": null,
+"national highway|68.1,26.3": [
+68.43915,
+25.81001,
+"highway"
+],
+"national highway|68.4,26.2": [
+68.43915,
+25.81001,
+"highway"
+],
+"national highway|68.5,25.1": [
+68.38527,
+25.44567,
+"highway"
+],
+"national highway|68.5,27.4": [
+68.83758,
+27.64589,
+"highway"
+],
+"national highway|68.8,27.5": [
+68.84984,
+27.65884,
+"highway"
+],
+"national highway|69.3,28.0": [
+68.85366,
+27.66128,
+"highway"
+],
+"national highway|70.3,29.1": [
+70.44678,
+28.72198,
+"highway"
+],
+"national stadium|66.9,24.9": [
+67.08167,
+24.89522,
+"leisure"
+],
+"naval colony|67.0,24.9": [
+66.934,
+24.94423,
+"shop"
+],
+"nawabshah sanghar road|68.4,26.2": [
+68.79154,
+25.84574,
+"highway"
+],
+"nazar muhammad|73.0,31.7": null,
+"nazimabad no 1|67.0,24.9": [
+67.03261,
+24.90869,
+"amenity"
+],
+"nazria mill landhi hospital chowrangi|67.0,24.9": null,
+"neelum valley|73.8,34.4": [
+73.71974,
+34.39665,
+"natural"
+],
+"neelum valley|73.9,34.7": [
+73.71974,
+34.39665,
+"natural"
+],
+"neelum valley|74.6,34.8": [
+74.36657,
+34.82387,
+"highway"
+],
+"neelum|73.7,33.1": null,
+"neti jetty bridge|67.0,24.9": null,
+"new police station shah jamal|71.2,30.1": null,
+"new sabzi mandi|67.0,24.9": null,
+"niazi chowk|70.3,29.1": null,
+"niazi chowk|71.9,30.3": null,
+"nipa bridge|67.0,24.9": null,
+"nlc power plant|74.3,31.6": null,
+"noor muhammad goth|67.0,25.0": [
+67.16787,
+24.84381,
+"shop"
+],
+"noorpur noranga|71.7,29.4": null,
+"north cantt|73.1,33.6": [
+73.13365,
+34.04833,
+"place"
+],
+"north karachi|67.0,24.9": [
+67.04204,
+24.94005,
+"amenity"
+],
+"north karachi|67.1,25.0": [
+67.04204,
+24.94005,
+"amenity"
+],
+"northern bypass|67.0,24.9": [
+67.11327,
+25.07709,
+"place"
+],
+"northern bypass|67.0,25.0": [
+67.11327,
+25.07709,
+"place"
+],
+"noshahra jadid|71.7,29.4": null,
+"nursery stop|67.0,24.9": [
+67.05065,
+24.8998,
+"highway"
+],
+"nusrat bhutto|67.0,24.9": [
+67.04795,
+24.96244,
+"place"
+],
+"obaro|69.3,28.0": null,
+"oil tanker motorcycle collision|72.5,35.1": null,
+"old bazikhel|71.5,33.7": null,
+"old haveli naseer khan road|71.6,29.5": null,
+"old kahna|74.3,31.6": null,
+"orangi town|67.0,24.9": [
+67.01288,
+24.94611,
+"boundary"
+],
+"orangi town|67.9,24.7": null,
+"ormara|62.5,25.4": null,
+"paghala morr|75.2,32.3": null,
+"pagori|72.7,34.8": null,
+"pakistan institute of medical sciences|73.1,33.7": [
+73.10616,
+33.56262,
+"amenity"
+],
+"pakistan international airlines|67.2,24.9": [
+67.03409,
+24.8219,
+"office"
+],
+"pandiali|71.4,34.4": null,
+"pangrio sugar mill|69.0,24.8": null,
+"panyali|73.4,33.6": [
+73.29392,
+33.5796,
+"place"
+],
+"parthan ziarat|73.9,33.9": null,
+"parvez wala|71.9,30.3": null,
+"pasrur road|74.7,32.3": [
+74.56542,
+32.45158,
+"highway"
+],
+"pasrur|74.9,32.3": [
+74.6627,
+32.26387,
+"place"
+],
+"pattan|72.7,34.8": [
+73.00522,
+35.11022,
+"place"
+],
+"pattan|73.2,35.4": [
+73.00522,
+35.11022,
+"place"
+],
+"pechs block 2|67.0,24.9": [
+67.05945,
+24.86804,
+"place"
+],
+"peoples colony|73.1,31.4": [
+73.10826,
+31.40854,
+"place"
+],
+"perfume chowk|67.0,24.9": null,
+"perfume chowk|67.1,24.9": null,
+"peshawar motorway|72.5,34.1": [
+72.02208,
+34.10709,
+"highway"
+],
+"phuleli|68.4,25.4": [
+68.39084,
+25.39822,
+"highway"
+],
+"pindi bhattian|73.7,32.1": [
+73.27138,
+31.9,
+"place"
+],
+"pindi kohat road|72.0,33.4": null,
+"pir adil|70.6,30.0": [
+70.73341,
+30.18426,
+"landuse"
+],
+"pirwadhai underpass|73.1,33.6": null,
+"pirwadhai|73.1,33.6": [
+73.03938,
+33.63219,
+"place"
+],
+"pole no 733|71.5,30.2": null,
+"pole no|71.5,30.2": null,
+"police lines|73.0,31.1": [
+73.06452,
+31.4267,
+"amenity"
+],
+"port qasim|66.9,25.0": [
+67.38288,
+24.83038,
+"leisure"
+],
+"powerhouse chowrangi|67.0,24.9": null,
+"pul 14|67.9,24.7": null,
+"pul 14|71.9,30.3": null,
+"pul bazari|71.6,29.5": null,
+"pul dhamki|72.2,29.8": null,
+"pull gahna|72.7,32.1": null,
+"pull isa wali|70.8,29.5": null,
+"punjab college|73.4,30.8": null,
+"punjab emergency service|67.0,24.9": null,
+"punjab emergency service|71.7,29.4": null,
+"punjab emergency service|72.6,29.7": null,
+"puran of|72.7,34.8": null,
+"qalandria chowk|67.0,24.9": null,
+"qambar road|68.2,27.6": [
+68.15668,
+27.574,
+"highway"
+],
+"qanwan chowk|71.2,30.1": null,
+"qasim abad|71.9,30.3": [
+71.4707,
+30.19871,
+"tourism"
+],
+"qasim ali|72.7,30.2": [
+72.24221,
+30.52878,
+"building"
+],
+"qasim chowk|68.4,25.4": [
+68.35692,
+25.40596,
+"junction"
+],
+"qasimabad|68.4,25.4": [
+68.33338,
+25.39539,
+"place"
+],
+"qazi ahmed road|68.4,26.2": [
+68.35521,
+26.25486,
+"highway"
+],
+"qazi ahmed town|68.4,26.2": [
+68.10441,
+26.30193,
+"place"
+],
+"qazi ahmed|71.5,32.6": null,
+"qazi wah|69.6,28.0": null,
+"qila deewan|73.8,30.7": null,
+"qila yousaf bhatti|73.8,30.7": null,
+"quaidabad|67.0,24.9": [
+67.21174,
+24.85513,
+"highway"
+],
+"quetta karachi hsighway|66.6,29.0": null,
+"quetta karachi|66.8,29.8": [
+67.0139,
+30.18971,
+"shop"
+],
+"quetta road|67.0,30.2": [
+67.00494,
+30.16699,
+"highway"
+],
+"quli faqeer stop|72.3,31.3": null,
+"rab nawaz|71.2,30.1": [
+71.54634,
+30.15205,
+"place"
+],
+"rabia bibi|71.6,29.5": null,
+"rahat commercial|67.0,24.9": [
+67.06997,
+24.80878,
+"highway"
+],
+"raiwind kasur|74.4,31.1": [
+74.22164,
+31.23995,
+"highway"
+],
+"rajana road|72.6,30.7": [
+72.48856,
+30.96088,
+"place"
+],
+"ramna|72.9,34.0": [
+72.99657,
+33.66686,
+"amenity"
+],
+"ramsha|73.2,31.2": null,
+"ramzan|74.3,31.6": [
+74.41354,
+31.48642,
+"shop"
+],
+"rangpur|71.2,30.1": [
+71.5502,
+30.52053,
+"place"
+],
+"rani bagh|68.3,25.4": [
+68.34146,
+25.38479,
+"leisure"
+],
+"ranipur|68.8,27.5": [
+68.50438,
+27.28703,
+"place"
+],
+"rashakai interchange|72.0,34.1": [
+72.02044,
+34.1075,
+"highway"
+],
+"rasheeda|71.9,30.3": null,
+"rawalakot|73.9,33.9": [
+73.75971,
+33.85689,
+"place"
+],
+"rawalpindi road|73.1,33.6": [
+72.9062,
+33.53275,
+"highway"
+],
+"razaqabad of karachi|67.0,24.9": null,
+"razzaqabad police training centre|67.0,24.9": [
+67.28941,
+24.86838,
+"military"
+],
+"rcd highway n 40|64.7,29.4": null,
+"refan mills|73.4,31.3": null,
+"regulatory authority|73.4,33.4": [
+73.09553,
+33.72273,
+"office"
+],
+"rehmanabad nadra of|73.4,33.9": null,
+"rehmey shah|73.1,31.0": null,
+"rescue 112|70.9,32.6": null,
+"rescue 112|72.5,35.1": null,
+"riala|73.4,33.9": null,
+"ring road|74.3,31.6": [
+74.43472,
+31.57585,
+"landuse"
+],
+"riphah university|73.2,31.2": null,
+"river chenab bridge|72.7,32.1": [
+72.95712,
+31.75272,
+"highway"
+],
+"river indus|72.5,34.1": [
+72.4863,
+33.99218,
+"waterway"
+],
+"river indus|73.2,35.4": null,
+"river kunhar|71.6,34.0": null,
+"rojhan|70.3,29.1": [
+69.95127,
+28.68769,
+"place"
+],
+"roshanwala|73.0,31.1": null,
+"rustam|72.2,34.2": [
+72.28027,
+34.3424,
+"place"
+],
+"sa hiwal|73.1,30.7": null,
+"sabzazar metro station|71.5,30.2": null,
+"sabzi mandi|73.1,33.7": [
+73.05652,
+33.61457,
+"landuse"
+],
+"saddar cantt|68.4,25.4": [
+68.36114,
+25.37961,
+"amenity"
+],
+"saddar karachi|67.0,24.9": [
+67.03174,
+24.86057,
+"boundary"
+],
+"saeedabad khoro koto bridge|72.2,34.2": null,
+"saeedabad police training centre|66.9,25.0": null,
+"safen|71.6,34.0": null,
+"safina sugar mill|72.7,32.1": null,
+"safora chowrangi|67.0,24.9": null,
+"sahianwala interchange|73.1,31.4": [
+73.21767,
+31.66513,
+"highway"
+],
+"sahiwal interchange|73.1,31.4": null,
+"sahiwal road|72.8,31.8": [
+72.81954,
+31.7551,
+"highway"
+],
+"sajjad chowk|71.2,30.1": null,
+"sakhi sarwar toll plaza|70.6,30.0": null,
+"sakina bibi|73.1,31.4": null,
+"saleem center|67.0,24.9": [
+67.09531,
+24.9275,
+"shop"
+],
+"saleem|67.8,25.2": null,
+"samandari baba shrine|67.0,24.9": null,
+"samundri interchange of|70.3,28.4": null,
+"samundri interchange|70.3,28.4": null,
+"samundri road|73.0,31.1": [
+72.82097,
+30.96299,
+"highway"
+],
+"sanawan|71.2,30.1": [
+71.07416,
+30.30095,
+"highway"
+],
+"sanda mor|69.4,30.5": null,
+"sandawi bazaar|72.7,34.8": null,
+"sanjwal chowk|72.4,33.8": null,
+"sargodha road|72.7,32.1": [
+72.7775,
+32.04305,
+"highway"
+],
+"saria mall|67.0,25.0": null,
+"sarrah dagar|70.9,31.8": null,
+"sathra podemar|73.4,33.9": null,
+"satiana road|73.2,31.2": [
+73.12137,
+31.39035,
+"highway"
+],
+"satluj colony|74.3,31.6": null,
+"sector e extension|73.1,33.6": null,
+"sector g 10|73.1,33.7": null,
+"sehwan indus bypass|67.9,26.4": null,
+"sehwan sharif of jamshoro|67.9,26.4": null,
+"shaban|73.1,30.7": null,
+"shabbir|74.3,31.6": [
+74.43507,
+31.46793,
+"highway"
+],
+"shah faisal colony|67.0,24.9": [
+67.14521,
+24.8811,
+"place"
+],
+"shah hussain road|71.2,30.1": [
+71.4718,
+30.1991,
+"amenity"
+],
+"shah jamal road|71.2,30.1": [
+70.97128,
+29.97271,
+"highway"
+],
+"shah kot|71.2,30.1": [
+71.00416,
+30.18398,
+"place"
+],
+"shah latif town sector 17|67.0,24.9": [
+67.26809,
+24.84627,
+"place"
+],
+"shah latif town|67.0,24.9": [
+67.26801,
+24.84916,
+"place"
+],
+"shah latif|67.0,24.9": [
+67.26175,
+24.84993,
+"leisure"
+],
+"shah maqsood interchange|74.3,32.8": null,
+"shah rukn e alam|72.3,30.0": null,
+"shaheed aziz bullo police training center|68.4,25.4": null,
+"shaheed e millat road|67.0,24.9": [
+67.08099,
+24.86954,
+"highway"
+],
+"shaheed e millat station|73.1,33.7": null,
+"shaheed i millat bridge|67.0,24.9": null,
+"shahgai dosaraka|71.4,34.0": null,
+"shahgarh|71.2,30.1": null,
+"shahi nagar|72.5,35.2": null,
+"shahi wala bangla|71.7,29.4": null,
+"shahid|72.9,32.0": null,
+"shahpur kanjran|71.5,30.2": null,
+"shahr sultan|70.8,29.5": [
+71.02229,
+29.57481,
+"place"
+],
+"shahra e faisal|67.0,24.9": [
+67.11639,
+24.88382,
+"amenity"
+],
+"shahrah e bhutto|67.0,24.9": [
+67.3476,
+24.98424,
+"highway"
+],
+"shahrah e faisal|67.0,24.9": [
+67.05067,
+24.8587,
+"highway"
+],
+"shakar patiyan|73.5,34.4": null,
+"shakeel|68.4,26.0": null,
+"shamas colony|74.1,32.6": null,
+"shangla alpurai road|72.7,34.8": null,
+"shangla jeep|72.7,34.8": null,
+"shangla top|72.7,34.8": [
+72.59121,
+34.88057,
+"place"
+],
+"shara e faisal|67.0,24.9": null,
+"sharae faisal|67.0,24.9": null,
+"sharae faisal|67.2,24.9": null,
+"sharif|73.1,31.0": [
+73.58619,
+31.07526,
+"place"
+],
+"sharjah market|67.0,24.9": null,
+"shawala|73.4,33.9": null,
+"sheeraz bus stand hawksbay|67.0,24.9": null,
+"sheikh zayed islamic centre|67.0,24.9": null,
+"sheili gharib|72.6,29.7": null,
+"sher shah interchange service|71.5,30.2": null,
+"sher shah interchange|71.5,30.2": [
+71.41738,
+30.07926,
+"highway"
+],
+"sherani zhob|69.4,31.3": [
+69.76792,
+31.6723,
+"boundary"
+],
+"sherani|69.4,31.3": [
+69.76792,
+31.6723,
+"boundary"
+],
+"shergarh|72.7,30.2": null,
+"shing nala|73.1,33.7": null,
+"shirin koti|71.7,34.1": null,
+"showhall mor|74.3,31.6": null,
+"shujabad road|71.3,29.9": [
+71.32842,
+29.89004,
+"highway"
+],
+"siemens chowrangi|67.0,24.9": [
+67.00259,
+24.9031,
+"highway"
+],
+"sihnar bridge|69.4,30.5": null,
+"sikandar check post|69.5,31.9": null,
+"sinawan|71.0,30.5": null,
+"site of hyderabad|68.4,25.4": null,
+"site superhighway industrial|67.1,24.8": null,
+"sohnu oad|68.6,28.0": null,
+"sohrab goth|67.0,24.9": [
+67.08974,
+24.95054,
+"place"
+],
+"sos school|73.1,33.6": [
+73.10084,
+33.5483,
+"amenity"
+],
+"sparco cut|67.0,24.9": null,
+"sparco cut|68.4,26.0": null,
+"srinagar highway|72.9,34.0": [
+73.0516,
+33.68653,
+"highway"
+],
+"stadium|66.9,24.9": [
+67.19757,
+24.95536,
+"leisure"
+],
+"stadium|69.2,25.3": [
+69.00406,
+25.52792,
+"leisure"
+],
+"star gate|67.0,24.9": [
+67.15577,
+24.88701,
+"junction"
+],
+"star gate|67.2,24.9": [
+67.15577,
+24.88701,
+"junction"
+],
+"station chowk|73.1,31.4": [
+73.09576,
+31.41841,
+"junction"
+],
+"steel mill|67.0,24.9": [
+67.34846,
+24.81503,
+"landuse"
+],
+"steel town|67.0,24.9": [
+67.33812,
+24.8692,
+"highway"
+],
+"steel town|67.4,24.9": [
+67.33812,
+24.8692,
+"highway"
+],
+"sufi morr|72.9,32.0": null,
+"sugar mill colony|70.9,31.0": null,
+"sunar wali road|73.0,29.5": null,
+"sundar das chowk|74.3,31.6": [
+74.31515,
+31.58005,
+"junction"
+],
+"sundar|71.5,30.2": null,
+"sundrawal|72.1,35.3": null,
+"superhighway|67.2,24.9": [
+67.15778,
+24.99838,
+"landuse"
+],
+"surab|66.6,29.0": null,
+"surjani|67.0,24.9": [
+67.06107,
+25.03329,
+"building"
+],
+"sutlej river|72.6,29.7": null,
+"sutlej|71.6,29.5": [
+71.64486,
+29.44339,
+"amenity"
+],
+"suzuki mehran|68.4,25.4": [
+68.34202,
+25.42421,
+"shop"
+],
+"swat expressway|72.5,34.1": null,
+"swat expressway|72.5,35.2": null,
+"swat motorway|71.9,34.6": [
+72.17199,
+34.25677,
+"highway"
+],
+"swat motorway|72.5,35.2": [
+72.36823,
+34.78989,
+"amenity"
+],
+"taba shah balul|74.3,31.6": null,
+"taji kor|64.6,25.2": null,
+"takhta baig|71.4,34.0": [
+71.40243,
+33.99792,
+"amenity"
+],
+"tala gang|70.3,28.4": null,
+"talash bandagi|71.9,34.8": null,
+"talib|73.8,32.9": [
+73.76447,
+32.89513,
+"amenity"
+],
+"taluka hospital thul|69.2,28.2": null,
+"tambryal mor|73.9,33.9": null,
+"tandlianwala sahianwala road|73.1,31.0": null,
+"tando adam jhol road|68.9,26.0": [
+68.74205,
+25.81289,
+"highway"
+],
+"tando adam|68.3,25.4": [
+68.66219,
+25.76075,
+"railway"
+],
+"tando adam|68.4,26.0": [
+68.66219,
+25.76075,
+"railway"
+],
+"tando ghulam ali|68.8,24.7": [
+68.89052,
+25.12298,
+"place"
+],
+"tando masti|68.8,27.5": [
+68.65075,
+27.43413,
+"highway"
+],
+"tandojam|69.0,25.5": [
+68.5294,
+25.43221,
+"shop"
+],
+"tanveer pan shop|67.1,24.9": null,
+"tanveer pan shop|73.1,31.4": null,
+"taranda cpec|71.7,29.4": null,
+"taranda|71.7,29.4": null,
+"tarbela ghazi|72.4,33.8": [
+72.67712,
+34.03336,
+"landuse"
+],
+"tariq chowk|71.0,30.5": null,
+"taris banda|73.2,35.4": null,
+"tarraki toll plaza|73.4,33.1": null,
+"taung dareji|68.3,25.4": null,
+"taung dareji|68.8,24.7": null,
+"taunsa bridge|70.9,31.0": [
+70.84894,
+30.95442,
+"highway"
+],
+"taxila hattar|72.9,33.9": null,
+"teris banda|73.2,35.4": null,
+"thabji thata|67.0,24.9": null,
+"thana bula khan|68.3,25.4": null,
+"thana bula khan|68.8,24.7": null,
+"thanda mera|73.2,34.1": null,
+"thandi sarak|68.4,25.4": [
+68.33708,
+25.38028,
+"highway"
+],
+"thermal power house|68.4,25.4": null,
+"timergara vegetable market|71.8,34.8": null,
+"tirah valley of bara|71.1,34.0": null,
+"tirah valley of bara|71.5,33.9": null,
+"tirah|71.1,34.0": [
+71.40342,
+34.15318,
+"office"
+],
+"tirah|71.5,33.9": [
+71.40342,
+34.15318,
+"office"
+],
+"toba tag singh|70.3,28.4": null,
+"tolipir|73.8,33.9": [
+73.89864,
+33.89379,
+"tourism"
+],
+"tolipir|73.9,33.9": [
+73.89864,
+33.89379,
+"tourism"
+],
+"toll plaza|70.6,30.0": [
+70.70973,
+30.52064,
+"tourism"
+],
+"toll plaza|71.7,29.4": [
+71.539,
+29.84616,
+"amenity"
+],
+"tractor factory|67.0,30.2": null,
+"treis banda|73.2,35.4": null,
+"tris banda|73.2,35.4": null,
+"tunnel no 3|71.9,34.6": null,
+"tunnel no 3|72.5,35.2": null,
+"tunnel number three|72.5,35.2": null,
+"turbat|66.6,27.8": null,
+"turkamar|72.7,34.8": null,
+"uch motorway interchange|71.7,29.4": null,
+"ugoki mor|74.5,32.5": null,
+"under|71.9,30.3": null,
+"university of agriculture|72.7,30.5": null,
+"university of peshawar|71.6,34.0": [
+71.48332,
+34.01055,
+"amenity"
+],
+"usman|72.7,32.1": [
+72.93454,
+31.74593,
+"leisure"
+],
+"uthal chowk|73.1,33.7": null,
+"uthal zero point|66.6,25.8": null,
+"uthal zero point|66.7,25.8": null,
+"vehari road|72.3,30.0": [
+72.55135,
+29.71205,
+"highway"
+],
+"vehari|72.6,29.9": [
+72.3501,
+30.04493,
+"railway"
+],
+"veterinary|72.3,31.3": [
+72.37338,
+31.3483,
+"amenity"
+],
+"vinoka adda|73.0,31.7": null,
+"vita chowrangi|67.0,24.9": [
+67.13394,
+24.84151,
+"highway"
+],
+"vita chowrangi|67.1,24.8": [
+67.13394,
+24.84151,
+"highway"
+],
+"volka foods|71.7,29.4": null,
+"wadhu wah gate|68.4,25.4": null,
+"walton cbd chowk|74.3,31.6": null,
+"wapda chowk|71.9,30.3": [
+71.50817,
+30.26437,
+"highway"
+],
+"watto chowk|73.1,31.0": null,
+"winder|66.9,25.0": [
+66.70177,
+25.30201,
+"place"
+],
+"wingo hill|66.6,27.8": null,
+"wireless gate|67.0,24.9": [
+67.16815,
+24.88539,
+"highway"
+],
+"yadgar chowk|74.3,31.6": [
+74.3064,
+31.5888,
+"highway"
+],
+"yaqoob butt|74.1,32.6": null,
+"yousaf|72.9,32.5": [
+73.34272,
+32.69028,
+"highway"
+],
+"yousaf|73.0,29.5": [
+72.84686,
+29.56369,
+"amenity"
+],
+"yusuf goth terminal|67.0,24.9": [
+66.92667,
+24.95629,
+"amenity"
+],
+"zafar hussain|71.5,30.2": null,
+"zahid imam of|73.4,30.3": null,
+"zahir pir interchange|71.2,30.1": null,
+"zakariya goth|67.0,24.9": [
+67.15903,
+24.88101,
+"amenity"
+],
+"zaman town|67.0,24.9": [
+67.15271,
+24.8363,
+"place"
+],
+"zardalu|67.9,30.1": [
+67.52909,
+30.27619,
+"railway"
+],
+"zero point|66.6,25.8": null,
+"zia masjid|73.1,33.7": null,
+"zikree|69.0,25.5": null
+}
