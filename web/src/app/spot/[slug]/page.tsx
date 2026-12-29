@@ -2,24 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RoadMap } from "@/components/RoadMap";
-import { blackSpots, count, crashById, day, type Crash } from "@/lib/data";
+import { Still } from "@/components/play/Preview";
+import { count, crashById, day, sections, type Crash } from "@/lib/data";
 import { fixesFor } from "@/lib/fixes";
+import { LEVELS } from "@/lib/play/levels";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => blackSpots.map((s) => ({ slug: s.slug }));
+export const generateStaticParams = () => sections.map((s) => ({ slug: s.slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const s = blackSpots.find((x) => x.slug === slug);
+  const s = sections.find((x) => x.slug === slug);
   return s ? { title: `${s.place}${s.road ? `, ${s.road}` : ""}`, description: `${count(s.crashes, "reported crash", "reported crashes")} and ${s.deaths} deaths near ${s.place}, ${s.district}.` } : {};
 }
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const s = blackSpots.find((x) => x.slug === slug);
+  const s = sections.find((x) => x.slug === slug);
   if (!s) notFound();
   const rows = s.crash_ids.map((id) => crashById.get(id)).filter((c): c is Crash => !!c);
   const fixes = fixesFor(rows);
+  const game = LEVELS.find((l) => l.slug === s.slug);
   return (
     <>
       <section className="dark bg-tar text-chalk">
@@ -36,7 +39,7 @@ export default async function Page({ params }: Props) {
                 <div key={k} className="flex flex-col-reverse"><dt className="text-[#d5d8dc]">{k}</dt><dd className="text-5xl font-black leading-none">{v}</dd></div>
               ))}
             </dl>
-            <p className="mt-7 max-w-lg text-[#d5d8dc]">Number {s.rank} on the list. The place is where the news said it was, so it can be off by a kilometre or two. <a className="underline" href={`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lon}#map=14/${s.lat}/${s.lon}`}>Open on OpenStreetMap</a></p>
+            <p className="mt-7 max-w-lg text-[#d5d8dc]">Number {s.rank} on the list. {s.crashes < 2 && "Only one crash was reported here, so it is not counted as a black spot. "}The place is where the news said it was, so it can be off by a kilometre or two. <a className="underline" href={`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lon}#map=14/${s.lat}/${s.lon}`}>Open on OpenStreetMap</a></p>
           </div>
           <div className="h-[60vh] min-h-[380px] lg:h-auto">
             <RoadMap label={`Map of crashes near ${s.place}`} centre={[s.lon, s.lat]} zoom={11.5} spots={[]} dots={rows.map((c) => ({ lon: c.lon, lat: c.lat, deaths: c.deaths, title: c.place, text: `${day(c.date)}: ${c.deaths} killed, ${c.injuries} hurt` }))} />
@@ -70,6 +73,13 @@ export default async function Page({ params }: Props) {
               </li>
             ))}
           </ul>
+          {game && (
+            <Link href={`/play/${game.id}`} className="dark group mt-5 block overflow-hidden rounded-xl bg-tar text-chalk">
+              <span className="block h-44"><Still id={game.id} at={18} /></span>
+              <span className="lane block" />
+              <span className="flex items-center justify-between gap-4 p-5"><span><span className="block text-xl font-extrabold">Try fixing a road like this</span><span className="text-[#c9ccd0]">{game.title}, a short game</span></span><span className="btn btn-paint">Play</span></span>
+            </Link>
+          )}
           <p className="mt-5 text-soft">Effects are the ranges published in the <a className="underline" href="https://toolkit.irap.org/">iRAP Road Safety Toolkit</a>. On speed, the World Health Organization says every 1% rise in average speed raises the risk of a fatal crash by 4% (<a className="underline" href="https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries">WHO</a>).</p>
         </section>
       </div>
