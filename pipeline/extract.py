@@ -57,6 +57,7 @@ NAMED_ROADS = [
     (r"Swat (?:Motorway|Expressway)", "M-16"),
     (r"Hazara (?:Motorway|Expressway)", "M-15"),
     (r"Hakla|CPEC (?:Motorway|route)|D\.?I\.? ?Khan Motorway", "M-14"),
+    (r"Northern Bypass", "M-10"),
     (r"Super ?[Hh]ighway|Karachi[- –]+Hyderabad Motorway|Hyderabad[- –]+Karachi Motorway|M9", "M-9"),
     (r"Karakoram Highway|Karakorum Highway|\bKKH\b", "N-35"),
     (r"Indus Highway", "N-55"),
@@ -88,7 +89,7 @@ def count(text: str, verb: str, other: str) -> int | None:
     found = [number(m.group(1)) for m in re.finditer(rf"\b({N})\b(?!\s*(?:-?year|km|kilomet|am\b|pm\b|vehicles?|cars?\b|trucks?|buses|accidents|crashes|incidents|separate|different|wheeler)){gap}\b{verb}", text, re.I)]
     if verb is KILL and (m := re.search(rf"(?:death )?toll (?:\w+ ){{0,3}}to ({N})\b", text, re.I)):
         return number(m.group(1))
-    found += [number(m.group(1)) for m in re.finditer(rf"\b(?:{verb}|killing|claimed(?: the lives of)?|claims?|injuring|leaving|left)\s+(?:at least |the lives of |over |around )?({N})\s+(?:\w+ ){{0,2}}{PERSON}", text, re.I) if verb is KILL and not re.match(r"(?:injur|leaving|left)", m.group(0), re.I) or verb is HURT and re.match(r"injur", m.group(0), re.I)]
+    found += [number(m.group(1)) for m in re.finditer(rf"\b(?:{verb}|kills?|killing|claimed(?: the lives of)?|claims?|injuring|leaving|left)\s+(?:at least |the lives of |over |around )?({N})\s+(?:\w+ ){{0,2}}{PERSON}", text, re.I) if verb is KILL and not re.match(r"(?:injur|leaving|left)", m.group(0), re.I) or verb is HURT and re.match(r"injur", m.group(0), re.I)]
     if found:
         return max(found)
     if re.search(rf"\bcouple\b{gap}\b{verb}", text, re.I):

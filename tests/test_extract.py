@@ -77,3 +77,7 @@ def test_a_killing_is_not_a_crash():
 def test_people_are_not_places_and_village_numbers_survive():
     r = READ(report("Two die in bike-van collision", "MAILSI - Two people died near Chak No. 198 when a van hit a motorcycle. Yousaf, son of Usman, was a resident of Vehari."))
     assert "Chak No 198" in r["places"] and not {"Yousaf", "Usman"} & set(r["places"])
+
+
+def test_reads_kills_four():
+    assert READ(report("Truck overturns on rickshaw, kills four people", "LAHORE - A truck overturned on a rickshaw near MAO College."))["deaths"] == 4

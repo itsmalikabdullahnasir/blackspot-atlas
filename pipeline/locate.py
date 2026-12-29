@@ -77,6 +77,8 @@ class Map:
         for i, (ref, _) in enumerate(self.roads):
             for r in re.split(r"[;,/ ]+", ref):
                 self.by_ref[r].append(i)
+            if self.roads[i][1]:
+                self.by_ref["~" + bones(self.roads[i][1])].append(i)
         self.ref_trees = {}
 
     def district(self, at: tuple) -> str | None:
@@ -170,6 +172,7 @@ def locate(report: dict, atlas: Map, search: Nominatim) -> dict | None:
     refs = [r for r in report["roads"] if re.fullmatch(r"[MN]-\d+", r)]
     named = [r for r in report["roads"] if r not in refs and r != "national highway"]
     places = [p for p in report["places"] if p.strip("@")]
+    keys = refs + ["~" + bones(r) for r in named if len(bones(r)) > 5]  # roads by number, then by name
     anchor = atlas.anchor(places + [w for r in named for w in re.split(r"[- –]+", r)[:2]])
     if not anchor:
         return None
@@ -192,11 +195,15 @@ def locate(report: dict, atlas: Map, search: Nominatim) -> dict | None:
     # One story about several crashes cannot give one exact place.
     precision = "spot" if spot and exact and not report["several"] else "town" if spot else kind
     at = spot or start
-    snapped = atlas.snap(at, refs)
+    snapped = atlas.snap(at, keys)
+    if keys and (not snapped or snapped[1] > 10):
+        keys, snapped = refs, atlas.snap(at, refs)
+    if spot and not exact and keys and snapped and snapped[1] <= 5 and not report["several"]:
+        precision = "spot"  # a suburb and a named road together give one place
     road, road_name, on_road = None, None, False
-    if snapped and snapped[1] <= (10 if refs else 1.5):
+    if snapped and snapped[1] <= (10 if keys else 1.5):
         road, road_name, on_road = snapped[2] or None, snapped[3] or None, True
-        if spot:
+        if spot and precision == "spot":
             at = snapped[0]
     if not on_road and refs:
         road = refs[0]
