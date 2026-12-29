@@ -1,6 +1,7 @@
 """Turn reports into one list of crashes: locate them, then merge repeat reports."""
 import hashlib
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -12,9 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def same(a: dict, b: dict) -> bool:
     """Two reports of one crash: close in time and place, with similar numbers."""
-    if abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) > 1:
-        return False
+    days = abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days)
     apart = km((a["lon"], a["lat"]), (b["lon"], b["lat"]))
+    if days <= 4 and apart <= 15 and re.search(r"\btoll\b.*\b(?:rises|climbs|jumps|reaches)\b", f"{a.get('title', '')} {b.get('title', '')}", re.I):
+        return True  # an update to the same crash as more people die
+    if days == 2 and apart <= 25 and a["deaths"] == b["deaths"] >= 2 and set(a["vehicles"]) & set(b["vehicles"]):
+        return True
+    if days > 1:
+        return False
     if min(a["deaths"], b["deaths"]) >= 8 and set(a["vehicles"]) & set(b["vehicles"]):
         gap = abs(a["deaths"] - b["deaths"])  # disasters are reported many times, with early counts and rough places
         limit = 150 if min(a["deaths"], b["deaths"]) < 20 else 1500  # two crashes this deadly on one day are not chance
@@ -52,7 +58,7 @@ def merge(reports: list[dict]) -> list[dict]:
             if ORDER[r["precision"]] < ORDER[match["precision"]]:
                 match |= {k: r[k] for k in ("lon", "lat", "precision", "place", "road", "road_name", "on_main_road", "district")}
         else:
-            crashes.append({k: v for k, v in r.items() if k not in ("url", "outlet", "title", "roads", "places")} | {"sources": [source]})
+            crashes.append({k: v for k, v in r.items() if k not in ("url", "outlet", "roads", "places", "said_district")} | {"sources": [source]})
     return crashes
 
 
@@ -76,6 +82,8 @@ def main(fresh: bool = False) -> None:
     search.save()
     save(kept_path, sorted(kept.values(), key=lambda r: (r["date"], r["id"])))
     crashes = merge(list(kept.values()))
+    for c in crashes:
+        c.pop("title", None)
     for c in crashes:  # a short id that stays the same between runs
         c["id"] = f"{c['date']}-{hashlib.sha1(c['sources'][0]['url'].encode()).hexdigest()[:6]}"
     save(ROOT / "data" / "crashes.json", crashes)

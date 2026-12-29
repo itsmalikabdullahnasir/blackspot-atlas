@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CACHE = ROOT / "data" / "geocode_cache.json"
 ROADLIKE = r"\b(?:Road|Highway|Motorway|Expressway|Superhighway|Bypass|By-pass|Avenue|Boulevard|Shahrah)\b(?!.*(?:Chowk|Interchange|Morr?|Stop|Bridge|Toll))"
+# Whole neighbourhoods, and buildings where the hurt were taken: neither is the place of a crash.
+AREA = r"\b(?:Town|Area|Society|Colony|Block|Sector|Phase|Scheme|Nazimabad|Defence)\b|^(?:North|New) Karachi$|^(?:Korangi|Landhi|Landi|Malir|Orangi|Lyari|Clifton|Surjani|Bhara Kahu)$"
+BUILDING = r"\b(?:Bank|Hospital|Medical|Institute|Clinic|Morgue)\b"
 RANK = {"city": 4, "town": 3, "suburb": 2, "village": 1, "neighbourhood": 1, "locality": 1}
 REACH_KM = 60
 ALIASES = {
@@ -189,11 +192,12 @@ def locate(report: dict, atlas: Map, search: Nominatim) -> dict | None:
         return None
     start, kind, town = anchor
     fine = [p for p in places if not p.startswith("@") and norm(p) != town and norm(p) not in ALIASES and norm(p) not in atlas.district_by_norm]
-    fine = [p for p in fine if not re.search(ROADLIKE, p)]
+    dateline = {bones(p) for p in places if p.startswith("@")}
+    fine = [p for p in fine if not re.search(ROADLIKE, p) and not re.search(BUILDING, p) and bones(p) not in dateline]
     spot, by, exact = None, None, True
     for name in fine[:5]:
         if (found := atlas.near(name, start, refs)) and (not spot or found[1]):
-            spot, by, exact = found[0], name, found[1]
+            spot, by, exact = found[0], name, found[1] and not re.search(AREA, name)
             if exact:
                 break
     if not spot or not exact:
@@ -201,8 +205,12 @@ def locate(report: dict, atlas: Map, search: Nominatim) -> dict | None:
             hit = search.find(name, start)
             allowed = ("place", "highway", "railway") if " " not in norm(name) else ("place", "highway", "railway", "amenity", "building", "man_made", "tourism", "historic", "landuse", "leisure", "natural")
             if hit and hit[2] in allowed and not (name == by):
-                spot, by, exact = hit[:2], name, True
-                break
+                area = bool(re.search(AREA, name))
+                if area and spot:
+                    continue
+                spot, by, exact = hit[:2], name, not area
+                if exact:
+                    break
     # One story about several crashes cannot give one exact place.
     precision = "spot" if spot and exact and not report["several"] else "town" if spot else kind
     at = spot or start
@@ -221,4 +229,10 @@ def locate(report: dict, atlas: Map, search: Nominatim) -> dict | None:
     district = atlas.district(at)
     if not district:
         return None
+    # Close to a border, a district the story names is better than the map's rough outline.
+    for name in [report.get("said_district") or "", *[p.strip("@") for p in report["places"]]]:
+        i = atlas.district_by_norm.get(ALIASES.get(norm(name), norm(name)))
+        if i is not None and atlas.shapes[i].distance(Point(at)) < 0.15:
+            district = atlas.names[i]
+            break
     return {"lon": round(at[0], 5), "lat": round(at[1], 5), "precision": precision, "place": by or town.title(), "road": road, "road_name": road_name, "on_main_road": on_road, "district": district}

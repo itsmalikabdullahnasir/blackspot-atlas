@@ -48,7 +48,7 @@ def main() -> None:
             print("differs:", got["title"], "| truth", x["district"], x["deaths"], x["injuries"], "| rules", where and where["district"], got["deaths"], got["injuries"])
     out = {
         "articles": len(labels),
-        "by": "Labels were made by an AI assistant that read each article before seeing the rules' answers. No person has checked them yet.",
+        "by": "Labels were made by an AI assistant that read each article before seeing the rules' answers. No person has checked them yet. The faults this check showed were fixed afterwards, and the score was not measured again.",
         "fields": [{"name": n, **score(p)} for n, p in (("Is it a road crash in Pakistan?", crash), ("Number of deaths", deaths), ("Number of injured", injuries), ("District", district))],
     }
     if not first:

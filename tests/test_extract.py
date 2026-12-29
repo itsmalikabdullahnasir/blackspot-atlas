@@ -100,3 +100,15 @@ def test_fatally_injured_counts_as_a_death_only():
 
 def test_crushed_to_death_is_a_crash():
     assert READ(report("Man, 3 kids crushed to death by trailer", "A trailer crushed a motorcycle rider in Okara."))["deaths"] >= 3
+
+
+def test_old_totals_ages_and_family_size_are_not_casualties():
+    r = READ(report("Four of a family among five killed in Karachi road accidents", "KARACHI - Five people were killed on Tuesday. Accidents killed nearly 500 people and injured 4,879 in 2024, according to hospital data. Six were injured when a car hit a wall."))
+    assert (r["deaths"], r["injuries"]) == (5, 6)
+    assert READ(report("Mother of six killed in road crash", "A truck hit the motorcycle near Baloch Colony."))["deaths"] == 1
+    assert READ(report("Man, daughter killed in road accident", "A truck ran over a family on a motorcycle near Mian Channu."))["deaths"] == 2
+
+
+def test_the_injured_are_not_added_to_the_dead():
+    r = READ(report("Five of a family perish in Khanewal crash", "The accident claimed the lives of five members of the same family and left three others seriously injured when a truck overturned onto a rickshaw."))
+    assert (r["deaths"], r["injuries"]) == (5, 3)
