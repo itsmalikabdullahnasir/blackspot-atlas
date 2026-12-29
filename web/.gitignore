@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.vercel
+.env*
+!.env.example
+src/generated/
+public/map/
+public/data/
+next-env.d.ts
+*.tsbuildinfo

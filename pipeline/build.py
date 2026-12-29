@@ -1,4 +1,5 @@
 """Turn reports into one list of crashes: locate them, then merge repeat reports."""
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -54,6 +55,8 @@ def main() -> None:
             lost += 1
     search.save()
     crashes = merge(located)
+    for c in crashes:  # a short id that stays the same between runs
+        c["id"] = f"{c['date']}-{hashlib.sha1(c['sources'][0]['url'].encode()).hexdigest()[:6]}"
     (ROOT / "data" / "crashes.json").write_text("[\n" + ",\n".join(json.dumps(c, ensure_ascii=False, sort_keys=True) for c in crashes) + "\n]\n", encoding="utf-8")
     n = {p: sum(c["precision"] == p for c in crashes) for p in ORDER}
     print(len(reports), "reports;", lost, "could not be placed;", len(crashes), "separate crashes:", n, "| asked Nominatim", search.asked)
