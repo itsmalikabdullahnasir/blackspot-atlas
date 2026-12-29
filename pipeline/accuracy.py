@@ -1,11 +1,16 @@
 """Compare the rules with 50 articles that were read and labelled by hand.
 
-The articles were drawn at random (seed 2025) from January to October 2025, and none was used
-to write the rules. Labels were written before the extractor's answers were looked at.
+Two samples of 50 were drawn at random from January to October 2025. The first
+(accuracy_labels_first.csv, seed 2025) showed faults that were then fixed, so its score is no
+longer a fair test. The second (accuracy_labels.csv, seed 20252) was labelled before the rules'
+answers were looked at, and gives the published score. Do not tune the rules on it.
+
 A story that only follows up an earlier crash, or gives totals for a province, counts as "no".
+Blank cells mean the story does not say.
 """
 import csv
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +24,8 @@ def score(pairs: list[tuple]) -> dict:
 
 
 def main() -> None:
-    labels = list(csv.DictReader((ROOT / "data" / "accuracy_labels.csv").open(encoding="utf-8")))
+    first = "--first" in sys.argv
+    labels = list(csv.DictReader((ROOT / "data" / ("accuracy_labels_first.csv" if first else "accuracy_labels.csv")).open(encoding="utf-8")))
     found = {r["url"]: r for r in json.loads((ROOT / "data" / "raw" / "reports.json").read_text(encoding="utf-8"))}
     placed = {r["url"]: r for r in json.loads((ROOT / "data" / "reports.json").read_text(encoding="utf-8"))}
     crash, deaths, injuries, district = [], [], [], []
@@ -30,20 +36,23 @@ def main() -> None:
             if got:
                 print("wrongly kept:", got["title"])
             continue
-        deaths.append((int(x["deaths"]), got["deaths"] if got else None))
-        injuries.append((int(x["injuries"]), got["injuries"] if got else None))
+        for name, pairs in (("deaths", deaths), ("injuries", injuries)):
+            if x[name]:
+                pairs.append((int(x[name]), got[name] if got else None))
         ok = where and where["district"] in x["district"].split("/")
-        district.append((x["district"] or None, (x["district"] if ok else where["district"] + "?") if where else None))
+        if x["district"]:
+            district.append((x["district"], (x["district"] if ok else where["district"] + "?") if where else None))
         if not got:
             print("missed:", x["article"])
-        elif deaths[-1][0] != deaths[-1][1] or injuries[-1][0] != injuries[-1][1] or (x["district"] and not ok):
+        elif any(x[n] and int(x[n]) != got[n] for n in ("deaths", "injuries")) or (x["district"] and not ok):
             print("differs:", got["title"], "| truth", x["district"], x["deaths"], x["injuries"], "| rules", where and where["district"], got["deaths"], got["injuries"])
     out = {
         "articles": len(labels),
         "by": "Labels were made by an AI assistant that read each article before seeing the rules' answers. No person has checked them yet.",
         "fields": [{"name": n, **score(p)} for n, p in (("Is it a road crash in Pakistan?", crash), ("Number of deaths", deaths), ("Number of injured", injuries), ("District", district))],
     }
-    (ROOT / "data" / "accuracy.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    if not first:
+        (ROOT / "data" / "accuracy.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     for f in out["fields"]:
         print(f)
 

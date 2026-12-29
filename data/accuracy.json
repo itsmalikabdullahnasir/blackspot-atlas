@@ -1,0 +1,30 @@
+{
+ "articles": 50,
+ "by": "Labels were made by an AI assistant that read each article before seeing the rules' answers. No person has checked them yet.",
+ "fields": [
+  {
+   "name": "Is it a road crash in Pakistan?",
+   "precision": 1.0,
+   "recall": 0.933,
+   "n": 30
+  },
+  {
+   "name": "Number of deaths",
+   "precision": 0.821,
+   "recall": 0.767,
+   "n": 30
+  },
+  {
+   "name": "Number of injured",
+   "precision": 0.731,
+   "recall": 0.679,
+   "n": 28
+  },
+  {
+   "name": "District",
+   "precision": 0.792,
+   "recall": 0.704,
+   "n": 27
+  }
+ ]
+}

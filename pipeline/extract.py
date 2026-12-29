@@ -19,7 +19,7 @@ TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60}
 N = r"(?:(?<![\d,.])\d{1,3}(?![,.]?\d|-?\s?lit|-?\s?ton|%%)|(?:twenty|thirty|forty|fifty|sixty)[- ](?:%s)|%s|twenty|thirty|forty|fifty|a dozen)" % ("|".join(SMALL[:9]), "|".join(SMALL))
 PERSON = r"(?:people|persons?|passengers?|men|women|man|woman|boys?|girls?|child|children|students?|motorcyclists?|bikers?|labourers?|workers?|members?|friends|brothers|sisters|siblings|youths?|pilgrims?|devotees|policemen|soldiers?|minors?|teenagers?|pedestrians?|riders?|couple|drivers?|lives|others?|victims|occupants|individuals|family)"
 ONE = r"(?:man|woman|boy|girl|child|youth|motorcyclist|biker|pedestrian|student|driver|labourer|worker|teenager|rider|cop|policeman|constable|toddler|minor|infant|groom|bride|father|mother|son|daughter|teacher|doctor|passenger|person|baby|cyclist|farmer|soldier|conductor)"
-KILL = r"(?:killed|dead|died|dies?|perished|lost (?:their|his|her) li(?:fe|ves)|crushed to death|losing (?:their|his|her) li(?:fe|ves)|fatalities|to death)"
+KILL = r"(?:killed|dead|died|dies?|perished|lost (?:their|his|her) li(?:fe|ves)|crushed to death|losing (?:their|his|her) li(?:fe|ves)|fatalities|to death|martyred)"
 HURT = r"(?:injur\w+|wounded|hurt|sustain\w* (?:\w+ ){0,3}(?:injuries|wounds))"
 GONE = r"\bfatally injur\w+|\binjur\w+ (?:which|that) proved fatal"
 
@@ -88,9 +88,11 @@ def count(text: str, verb: str, other: str) -> int | None:
     """How many people, reading "five killed", "killed three men" or "man dies"."""
     gap = rf"(?:(?!{other}|[.;]).){{0,75}}?"
     found = [number(m.group(1)) for m in re.finditer(rf"(?=\b({N})\b(?!\s*(?:-?year|km|kilomet|am\b|pm\b|vehicles?|cars?\b|trucks?|buses|accidents|crashes|incidents|separate|different|wheeler)){gap}\b{verb})", text, re.I)]
-    if verb is KILL and (m := re.search(rf"(?:death )?toll (?:\w+ ){{0,3}}to ({N})\b", text, re.I)):
+    if verb is KILL and (m := re.search(rf"(?:death )?toll (?:\w+ ){{0,5}}to ({N})\b", text, re.I)):
         return number(m.group(1))
     found += [number(m.group(1)) for m in re.finditer(rf"\b(?:{verb}|kills?|killing|claimed(?: the lives of)?|claims?|injuring|leaving|left)\s+(?:at least |the lives of |over |around )?({N})\s+(?:\w+ ){{0,2}}{PERSON}", text, re.I) if verb is KILL and not re.match(r"(?:injur|leaving|left)", m.group(0), re.I) or verb is HURT and re.match(r"injur", m.group(0), re.I)]
+    if verb is KILL:
+        found += [number(m.group(1)) for m in re.finditer(rf"\bkills? ({N})\b(?=\s*(?:$|[.,;]|in |on |near |at |and ))", text, re.I)]
     if found:
         return max(found)
     if re.search(rf"\bcouple\b{gap}\b{verb}", text, re.I):
@@ -120,8 +122,10 @@ class RuleExtractor:
         deaths, injuries = count(title, KILL, HURT), count(title, HURT, KILL)
         deaths = deaths if deaths is not None else count(lead, KILL, HURT)
         injuries = injuries if injuries is not None else count(lead, HURT, KILL)
-        if not deaths and not injuries and not re.search(r"overturn|collid|collision|crash|plung", title, re.I):
+        if not deaths and not injuries and not (re.search(r"overturn|collid|collision", title, re.I) and any(re.search(p, title, re.I) for p in VEHICLES.values())):
             return None
+        if (deaths or 0) > 25 and count(title, KILL, HURT) != deaths:
+            return None  # such a toll is always in the headline; elsewhere it is a yearly total or an age
         published = datetime.fromisoformat(article["published"]).date() if article["published"] else date.fromisoformat(article["listed"])
         return {
             "date": str(self.day(lead, published)),
