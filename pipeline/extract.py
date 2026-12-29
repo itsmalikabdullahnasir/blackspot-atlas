@@ -65,7 +65,7 @@ NAMED_ROADS = [
     (r"\bG\.? ?T\.? Road|Grand Trunk Road", "N-5"),
     (r"National Highway", "national highway"),
 ]
-FOREIGN = r"\b(?:India|Indian|Iran|Nepal|Bangladesh|China|France|Spain|Turkey|Turkiye|Egypt|Morocco|Mexico|Brazil|Peru|Kenya|Uganda|Nigeria|Saudi Arabia|Oman|UAE|Dubai|Russia|Ukraine|Italy|Germany|Britain|London|United States|California|Texas|New York|Afghanistan|Kabul|Indonesia|Thailand|Vietnam|Philippines|South Africa|Sri Lanka|Greece|Bolivia|Colombia|Canada|Vancouver|Australia|Los Angeles|Hollywood)\b"
+FOREIGN = r"\b(?:India|Indian|Iran|Nepal|Bangladesh|China|France|Spain|Turkey|Turkiye|Egypt|Morocco|Mexico|Brazil|Peru|Kenya|Uganda|Nigeria|Saudi Arabia|Oman|UAE|Dubai|Russia|Ukraine|Italy|Germany|Britain|London|United States|California|Texas|New York|Afghanistan|Kabul|Indonesia|Thailand|Vietnam|Philippines|South Africa|Sri Lanka|Greece|Bolivia|Colombia|Zimbabwe|Ghana|Tanzania|Ethiopia|Congo|Zambia|Malaysia|Portugal|Poland|Algeria|Tunisia|Iraq|Syria|Jordan|Yemen|Canada|Vancouver|Australia|Los Angeles|Hollywood)\b"
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
@@ -106,7 +106,7 @@ class RuleExtractor:
         lead = ". ".join(sentences[:4])
         both = f"{title}. {lead}"
         vehicles = [v for v, pattern in VEHICLES.items() if re.search(pattern, both, re.I)]
-        crash = re.search(r"accident|crash|collid|collision|overturn|plung|ran over|run over|rammed|hit by|struck|\bhit\b|skidded|fell (?:in)?to|mishap", both, re.I)
+        crash = re.search(r"accident|crash|collid|collision|overturn|plung|ran over|run over|rammed|hit by|struck|\bhits?\b|skidded|fell (?:in)?to|mishap", both, re.I)
         if not vehicles or not crash or re.search(FOREIGN, both) or re.search(r"\b(?:gunmen|opened fire|shot dead|blast|suicide|train|helicopter|robbery|snatching|condol\w*|grief|compensation|sought|probe|inquiry|theory|suspicious|verdict|bail|actor|actress|singer|celebrit\w+|protest\w*|fine[sd]?|challans?|sentenced|petition)\b", both, re.I):
             return None
         if re.search(r"(?:last|past) 24 hours|\bRTCs?\b|so far this year|this year", lead):
