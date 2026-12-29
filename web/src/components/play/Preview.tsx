@@ -56,9 +56,9 @@ export function LiveRoad({ id, plan }: { id: Scene; plan: Plan }) {
       <canvas ref={canvas} className="h-full w-full" role="img" aria-label="Moving drawing of a road at a school gate, seen from above. Yellow marks show near misses." />
       <div className="absolute bottom-3 left-0 right-0">
         <div className="wrap flex items-center justify-between gap-3">
-          <p className="rounded-lg bg-ink/85 px-4 pb-1.5 pt-2.5 font-bold leading-none"><span className="text-2xl font-black text-paint tabular-nums">{count}</span> near {count === 1 ? "miss" : "misses"}{fixed ? " with fixes" : " as it is"}</p>
+          <p className="rounded-lg bg-ink/85 px-4 pb-1.5 pt-2.5 font-bold leading-none"><span className="text-2xl font-black text-paint tabular-nums">{count}</span> near {count === 1 ? "miss" : "misses"}<span className="max-sm:hidden">{fixed ? " with fixes" : " as it is"}</span></p>
           <span className="flex gap-2"><button type="button" onClick={() => toggle.current()} className="grid size-11 place-items-center rounded-lg bg-ink/85 hover:bg-ink" aria-label={going ? "Pause the traffic" : "Play the traffic"}><svg viewBox="0 0 20 20" className="size-5" aria-hidden="true"><path d={going ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 3v14l12-7z"} fill="currentColor" /></svg></button>
-          <button type="button" onClick={() => flip.current()} className="min-h-11 rounded-lg bg-ink/85 px-4 pt-1 font-bold hover:bg-ink">{fixed ? "Show it as it is" : "Show it with fixes"}</button></span>
+          <button type="button" onClick={() => flip.current()} className="min-h-11 rounded-lg bg-ink/85 px-4 pt-1 font-bold hover:bg-ink"><span className="max-sm:hidden">Show it </span><span className="max-sm:capitalize">{fixed ? "as it is" : "with fixes"}</span></button></span>
         </div>
       </div>
     </div>

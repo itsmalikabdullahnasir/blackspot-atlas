@@ -4,16 +4,20 @@ import type { GeoJSONSource, Map as MapType, MapLayerMouseEvent } from "maplibre
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-export type Dot = { lon: number; lat: number; title: string; text: string; deaths: number; rough?: boolean; public?: boolean };
-export type Spot = { lon: number; lat: number; title: string; text: string; crashes: number; slug: string };
+export type Dot = { lon: number; lat: number; title: string; text: string; deaths: number; rough?: boolean; public?: boolean; t?: number };
+export type Spot = { lon: number; lat: number; title: string; text: string; crashes: number; slug: string; t?: number };
+/** How many days a new crash keeps its ring in the film. */
+const FRESH = 24;
 const PK: [[number, number], [number, number]] = [[60.7, 23.5], [77.3, 37.2]];
 const points = (rows: (Dot | Spot)[]) => ({
   type: "FeatureCollection" as const,
   features: rows.map((r) => ({ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [r.lon, r.lat] }, properties: { ...r } })),
 });
 
-export function RoadMap({ dots, spots, centre, zoom, onPick, picked, label }: {
+export function RoadMap({ dots, spots, centre, zoom, onPick, picked, label, until }: {
   dots: Dot[]; spots: Spot[]; centre?: [number, number]; zoom?: number; onPick?: (lon: number, lat: number) => void; picked?: [number, number] | null; label: string;
+  /** Day number the film has reached. Nothing after it is drawn. */
+  until?: number | null;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapType | null>(null);
@@ -59,6 +63,7 @@ export function RoadMap({ dots, spots, centre, zoom, onPick, picked, label }: {
         m.addLayer({ id: "main", type: "line", source: "roads", filter: ["==", ["get", "kind"], "main"], paint: { "line-color": "#a9adb3", "line-width": width(0.9, 6) } });
         m.addLayer({ id: "motorway", type: "line", source: "roads", filter: ["==", ["get", "kind"], "motorway"], paint: { "line-color": "#ffffff", "line-width": width(1.3, 8) } });
         for (const id of ["dots", "spots", "picked"]) m.addSource(id, { type: "geojson", data: points([]) });
+        for (const [id, colour] of [["dots", "#ff8a80"], ["spots", "#ffc91f"]]) m.addLayer({ id: `${id}-new`, type: "circle", source: id, layout: { visibility: "none" }, paint: { "circle-color": colour, "circle-stroke-color": colour } });
         m.addLayer({
           id: "dots", type: "circle", source: "dots",
           paint: {
@@ -100,6 +105,27 @@ export function RoadMap({ dots, spots, centre, zoom, onPick, picked, label }: {
     (map.current.getSource("spots") as GeoJSONSource).setData(points(spots));
     (map.current.getSource("picked") as GeoJSONSource).setData(points(picked ? [{ lon: picked[0], lat: picked[1], title: "", text: "", deaths: 0 }] : []));
   }, [ready, dots, spots, picked]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    const film = until !== null && until !== undefined;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (const id of ["dots", "spots"]) {
+      m.setFilter(id, film ? ["<=", ["get", "t"], until] : null);
+      m.setLayoutProperty(`${id}-new`, "visibility", film ? "visible" : "none");
+      if (!film) continue;
+      m.setFilter(`${id}-new`, ["all", ["<=", ["get", "t"], until], [">", ["get", "t"], until - FRESH]]);
+      const age = ["-", until, ["get", "t"]];
+      const big = id === "spots" ? 60 : ["interpolate", ["linear"], ["get", "deaths"], 0, 16, 5, 34, 20, 64];
+      const paint = (name: string, value: unknown) => m.setPaintProperty(`${id}-new`, name as never, value as never);
+      // people who ask for less motion get a ring that fades and does not grow
+      paint("circle-radius", calm ? (id === "spots" ? 26 : 13) : ["interpolate", ["linear"], age, 0, 4, FRESH, big]);
+      paint("circle-opacity", ["interpolate", ["linear"], age, 0, 0.55, FRESH, 0]);
+      paint("circle-stroke-width", id === "spots" ? 3 : 1.5);
+      paint("circle-stroke-opacity", ["interpolate", ["linear"], age, 0, 1, FRESH, 0]);
+    }
+  }, [ready, until]);
 
   return (
     <div className="relative h-full w-full bg-tar">

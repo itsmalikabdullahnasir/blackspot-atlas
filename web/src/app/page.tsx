@@ -14,11 +14,11 @@ const SHOWN_PLAN = { r2: "raised", r3: "island", p1: "zone", p2: "fence" } as co
 export default function Page() {
   const worst = blackSpots.slice(0, 3);
   const rows = crashes.map((c) => ({
-    lon: c.lon, lat: c.lat, deaths: c.deaths, injuries: c.injuries, date: c.date, province: c.province, road: c.road, vehicles: c.vehicles, rough: c.precision !== "spot",
+    id: c.id, lon: c.lon, lat: c.lat, deaths: c.deaths, injuries: c.injuries, date: c.date, province: c.province, road: c.road, vehicles: c.vehicles, rough: c.precision !== "spot",
     title: `${c.place}${c.road ? `, ${c.road}` : ""}`,
     text: `${day(c.date)}: ${c.deaths ? `${c.deaths} killed` : "no deaths reported"}${c.injuries ? `, ${c.injuries} hurt` : ""}`,
   }));
-  const spots = blackSpots.map((s) => ({ lon: s.lon, lat: s.lat, slug: s.slug, crashes: s.crashes, province: s.province, road: s.road, title: `${s.place}${s.road ? `, ${s.road}` : ""}`, text: `${count(s.crashes, "crash", "crashes")}, ${s.deaths} killed` }));
+  const spots = blackSpots.map((s) => ({ lon: s.lon, lat: s.lat, slug: s.slug, crashes: s.crashes, ids: s.crash_ids, province: s.province, road: s.road, title: `${s.place}${s.road ? `, ${s.road}` : ""}`, text: `${count(s.crashes, "crash", "crashes")}, ${s.deaths} killed` }));
   return (
     <>
       <section className="dark overflow-hidden bg-tar text-chalk">
@@ -64,7 +64,7 @@ export default function Page() {
       </section>
 
       <section id="worst" className="wrap scroll-mt-6 pt-20">
-        <h2>The 20 worst stretches</h2>
+        <h2>The {Math.min(20, blackSpots.length)} worst stretches</h2>
         <p className="mt-4 max-w-2xl text-lg text-soft">Each stone marks one kilometre of road where at least two crashes were reported within 3 km. They are ranked by how often crashes happened and how many people died.</p>
         <ol className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
           {blackSpots.slice(0, 20).map((s) => (

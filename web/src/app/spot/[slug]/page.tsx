@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
       <section className="dark bg-tar text-chalk">
         <div className="grid lg:grid-cols-2">
           <div className="px-5 py-12 lg:py-16 lg:pl-[max(1.25rem,calc((100vw-1200px)/2))] lg:pr-12">
-            <Link href="/#worst" className="inline-flex min-h-11 items-center font-semibold underline">All 20 worst stretches</Link>
+            <Link href="/#worst" className="inline-flex min-h-11 items-center font-semibold underline">All the worst stretches</Link>
             <div className="gantry mt-3 p-7 md:p-9">
               <p className="text-2xl font-black text-paint">{s.road ?? "Local road"}</p>
               <h1 className="mt-1 !text-[clamp(2.2rem,4.4vw,3.6rem)]">{s.place}</h1>
