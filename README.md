@@ -4,9 +4,19 @@
 
 Rescue 1122 went to 482,870 road crashes in Punjab in 2025, yet no public map shows where on Pakistan's roads people keep dying. BlackSpot Atlas reads road crash stories in the news, finds the place, and marks the stretches where it happens again.
 
-![The map of reported crashes](docs/map.jpg)
+![The two years of crashes played as a film on the map](docs/map.jpg)
 
 ![One black spot, with its crashes and possible fixes](docs/spot.jpg)
+
+## Fix this road, a small game
+
+![The school gate level, with a crossing and school signs placed](docs/play.jpg)
+
+[Play it here](https://blackspot-atlas.vercel.app/play). You are the road engineer. Watch the traffic, find where people nearly get hurt, spend a little money, then run the same traffic again. There are five roads, each linked to a real stretch in the atlas.
+
+- How much each fix helps is the middle of the range in the [iRAP Road Safety Toolkit](https://toolkit.irap.org/safer-road-treatments/). Speed cameras use a [Cochrane review](https://www.cochrane.org/CD004607/INJ_do-speed-cameras-reduce-road-traffic-crashes-injuries-and-deaths), and their cost is our guess.
+- The drawings, the number of near misses, how far a fix reaches and how fixes add up are simplified for play. Nobody is hurt in the game.
+- Results stay on the player's device. The rules are in `web/src/lib/play/rules.ts`.
 
 ## The 20 worst stretches
 
@@ -85,6 +95,7 @@ python pipeline/build.py              # add --fresh after changing the rules
 pytest tests
 
 cd web && npm install
+npm test                              # the game rules and traffic
 vercel env pull .env.local            # or fill in .env.example
 python ../db/migrate.py && python ../db/load.py
 npm run dev
