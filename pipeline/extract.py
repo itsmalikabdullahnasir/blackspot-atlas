@@ -16,11 +16,12 @@ FIELDS = ["date", "deaths", "injuries", "vehicles", "cause", "roads", "places", 
 SMALL = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 NUMBERS = {w: i for i, w in enumerate(SMALL, 1)} | {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "a dozen": 12, "dozen": 12, "a": 1, "an": 1, "another": 1}
 TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60}
-N = r"(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty)[- ](?:%s)|%s|twenty|thirty|forty|fifty|a dozen)" % ("|".join(SMALL[:9]), "|".join(SMALL))
+N = r"(?:(?<![\d,.])\d{1,3}(?![,.]?\d|-?\s?lit|-?\s?ton|%%)|(?:twenty|thirty|forty|fifty|sixty)[- ](?:%s)|%s|twenty|thirty|forty|fifty|a dozen)" % ("|".join(SMALL[:9]), "|".join(SMALL))
 PERSON = r"(?:people|persons?|passengers?|men|women|man|woman|boys?|girls?|child|children|students?|motorcyclists?|bikers?|labourers?|workers?|members?|friends|brothers|sisters|siblings|youths?|pilgrims?|devotees|policemen|soldiers?|minors?|teenagers?|pedestrians?|riders?|couple|drivers?|lives|others?|victims|occupants|individuals|family)"
 ONE = r"(?:man|woman|boy|girl|child|youth|motorcyclist|biker|pedestrian|student|driver|labourer|worker|teenager|rider|cop|policeman|constable|toddler|minor|infant|groom|bride|father|mother|son|daughter|teacher|doctor|passenger|person|baby|cyclist|farmer|soldier|conductor)"
-KILL = r"(?:killed|dead|died|dies?|perished|lost (?:their|his|her) li(?:fe|ves)|crushed to death|losing (?:their|his|her) li(?:fe|ves)|fatalities)"
+KILL = r"(?:killed|dead|died|dies?|perished|lost (?:their|his|her) li(?:fe|ves)|crushed to death|losing (?:their|his|her) li(?:fe|ves)|fatalities|to death)"
 HURT = r"(?:injur\w+|wounded|hurt|sustain\w* (?:\w+ ){0,3}(?:injuries|wounds))"
+GONE = r"\bfatally injur\w+|\binjur\w+ (?:which|that) proved fatal"
 
 VEHICLES = {
     "motorcycle": r"motor[- ]?cycl\w*|motor[- ]?bikes?|bikes?\b|bikers?",
@@ -66,7 +67,7 @@ NAMED_ROADS = [
     (r"\bG\.? ?T\.? Road|Grand Trunk Road", "N-5"),
     (r"National Highway", "national highway"),
 ]
-FOREIGN = r"\b(?:India|Indian|Iran|Nepal|Bangladesh|China|France|Spain|Turkey|Turkiye|Egypt|Morocco|Mexico|Brazil|Peru|Kenya|Uganda|Nigeria|Saudi Arabia|Oman|UAE|Dubai|Russia|Ukraine|Italy|Germany|Britain|London|United States|California|Texas|New York|Afghanistan|Kabul|Indonesia|Thailand|Vietnam|Philippines|South Africa|Sri Lanka|Greece|Bolivia|Colombia|Zimbabwe|Ghana|Tanzania|Ethiopia|Congo|Zambia|Malaysia|Portugal|Poland|Algeria|Tunisia|Iraq|Syria|Jordan|Yemen|Canada|Vancouver|Australia|Los Angeles|Hollywood)\b"
+FOREIGN = r"\b(?:India|Indian|Iran|Nepal|Bangladesh|China|France|Spain|Turkey|Turkiye|Egypt|Morocco|Mexico|Brazil|Peru|Kenya|Uganda|Nigeria|Saudi Arabia|Oman|UAE|Dubai|Russia|Ukraine|Italy|Germany|Britain|London|United States|California|Texas|New York|Afghanistan|Kabul|Indonesia|Thailand|Vietnam|Philippines|South Africa|Sri Lanka|Greece|Bolivia|Colombia|Zimbabwe|Ghana|Tanzania|Ethiopia|Congo|Zambia|Malaysia|Portugal|Lisbon|Poland|Polish|Hungary|Guatemala|Ecuador|Honduras|Chile|Argentina|Venezuela|Russian|English coast|North Sea|Japan|Tokyo|South Korea|Hong Kong|Switzerland|Swiss|Austria|Sweden|Norway|Denmark|Netherlands|Belgium|French|Spanish|Canary Islands|Florida|Carolina|Manhattan|New Jersey|Connecticut|Washington|Israel|Gaza|Lebanon|Qatar|Kuwait|Bahrain|Myanmar|Cambodia|Laos|Mongolia|Kazakhstan|Uzbekistan|Tajikistan|Azerbaijan|Senegal|Mali|Niger|Cameroon|Angola|Mozambique|Malawi|Madagascar|Sudan|Somalia|Libya|Cuba|Haiti|Jamaica|Panama|Paraguay|Uruguay|Algeria|Tunisia|Iraq|Syria|Jordan|Yemen|Canada|Vancouver|Australia|Los Angeles|Hollywood)\b"
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
@@ -86,7 +87,7 @@ def number(text: str) -> int:
 def count(text: str, verb: str, other: str) -> int | None:
     """How many people, reading "five killed", "killed three men" or "man dies"."""
     gap = rf"(?:(?!{other}|[.;]).){{0,75}}?"
-    found = [number(m.group(1)) for m in re.finditer(rf"\b({N})\b(?!\s*(?:-?year|km|kilomet|am\b|pm\b|vehicles?|cars?\b|trucks?|buses|accidents|crashes|incidents|separate|different|wheeler)){gap}\b{verb}", text, re.I)]
+    found = [number(m.group(1)) for m in re.finditer(rf"(?=\b({N})\b(?!\s*(?:-?year|km|kilomet|am\b|pm\b|vehicles?|cars?\b|trucks?|buses|accidents|crashes|incidents|separate|different|wheeler)){gap}\b{verb})", text, re.I)]
     if verb is KILL and (m := re.search(rf"(?:death )?toll (?:\w+ ){{0,3}}to ({N})\b", text, re.I)):
         return number(m.group(1))
     found += [number(m.group(1)) for m in re.finditer(rf"\b(?:{verb}|kills?|killing|claimed(?: the lives of)?|claims?|injuring|leaving|left)\s+(?:at least |the lives of |over |around )?({N})\s+(?:\w+ ){{0,2}}{PERSON}", text, re.I) if verb is KILL and not re.match(r"(?:injur|leaving|left)", m.group(0), re.I) or verb is HURT and re.match(r"injur", m.group(0), re.I)]
@@ -107,17 +108,19 @@ class RuleExtractor:
         lead = ". ".join(sentences[:4])
         both = f"{title}. {lead}"
         vehicles = [v for v, pattern in VEHICLES.items() if re.search(pattern, both, re.I)]
-        crash = re.search(r"accident|crash|collid|collision|overturn|plung|ran over|run over|rammed|hit by|struck|\bhits?\b|skidded|fell (?:in)?to|mishap", both, re.I)
-        if not vehicles or not crash or re.search(FOREIGN, both) or re.search(r"\b(?:gunmen|opened fire|shot dead|blast|suicide|train|helicopter|robbery|snatching|condol\w*|grief|compensation|sought|probe|inquiry|theory|suspicious|verdict|bail|actor|actress|singer|celebrit\w+|protest\w*|fine[sd]?|challans?|sentenced|petition)\b", both, re.I):
+        crash = re.search(r"accident|crash|collid|collision|overturn|plung|ran over|run over|rammed|hit by|struck|\bhits?\b|skidded|fell (?:in)?to|falls into|mishap|crush\w+|head-on", both, re.I)
+        both = re.sub(GONE, "killed", both, flags=re.I)
+        lead = re.sub(GONE, "killed", lead, flags=re.I)
+        if not (vehicles or re.search(r"\bvehicles?\b", both, re.I)) or not crash or re.search(FOREIGN, both) or re.search(r"\b(?:gunmen|opened fire|shot dead|blast|suicide|train|helicopter|robbery|snatching|theory|suspicious|verdict|bail|actor|actress|singer|celebrit\w+|challans?|sentenced|petition)\b", both, re.I):
             return None
-        if re.search(r"\b(?:booked|arrested|held|dispute|murder\w*|FIR|case|court)\b", title, re.I):
+        if re.search(r"\b(?:booked|arrested|held|dispute|murder\w*|FIR|case|court|condol\w*|grief|griev\w+|compensation|probe|inquiry|protest\w*|fine[sd]?|helmets?|campaign|policy|strategy|law enforcement|crackdown|CCTV|footage|body|bodies|funeral|cows?|cattle|buffalo\w*|goats?|robbed|recover\w*)\b", title, re.I):
             return None  # police and court follow-ups, or not a crash
-        if re.search(r"(?:last|past) 24 hours|\bRTCs?\b|so far this year|this year", lead):
+        if re.search(r"(?:last|past) 24 hours|\bRTCs?\b|so far this year|this year|(?:during|in) the (?:month|year|first|last|past)|\b(?:last|past) (?:\w+ )?(?:weeks|months|years?)\b|per ?cent", lead) or re.search(r"\bin 20\d\d\b|(?<!-)\b(?:weeks?|months?|years?|24 hours|daily|annual)\b(?![- ]old)", title, re.I):
             return None  # daily or yearly totals, read by bulletins.py
         deaths, injuries = count(title, KILL, HURT), count(title, HURT, KILL)
         deaths = deaths if deaths is not None else count(lead, KILL, HURT)
         injuries = injuries if injuries is not None else count(lead, HURT, KILL)
-        if not deaths and not injuries:
+        if not deaths and not injuries and not re.search(r"overturn|collid|collision|crash|plung", title, re.I):
             return None
         published = datetime.fromisoformat(article["published"]).date() if article["published"] else date.fromisoformat(article["listed"])
         return {
@@ -128,6 +131,7 @@ class RuleExtractor:
             "cause": next((c for c, p in CAUSES.items() if re.search(p, both, re.I)), None),
             "roads": self.roads(both),
             "places": self.places(both),
+            "said_district": next((m.group(1) or m.group(2) for m in re.finditer(r"\b[Dd]istrict,? ([A-Z][a-z]+(?: [A-Z][a-z]+)*)|([A-Z][a-z]+(?: [A-Z][a-z]+){0,2}) district\b", both)), None),
             "several": bool(re.search(r"\b(?:accidents|crashes|mishaps|collisions)\b", title, re.I) or re.search(r"\b(?:two|three|four|five|six|separate|different|various|several)\s+(?:\w+\s+){0,2}(?:accidents|crashes|mishaps|collisions|incidents)\b", " ".join(sentences[:2]), re.I)),
             "title": title,
         }

@@ -29,6 +29,7 @@ ALIASES = {
     "mirpur khas": "mirpurkhas", "mandi bahauddin": "mandi bahauddin", "umarkot": "umerkot", "naushahro feroze": "naushehro feroze", "layyah": "layyah", "leiah": "layyah",
     "hub": "lasbela", "bela": "lasbela", "upper chitral": "chitral", "lower chitral": "chitral", "lower kohistan": "kohistan", "upper kohistan": "kohistan", "murree": "rawalpindi",
     "talagang": "chakwal", "chiniot": "jhang", "nankana sahib": "sheikhpura", "kot addu": "muzaffargarh", "wazirabad": "gujranwala", "dir": "lower dir", "diamir": "diamer", "kambar shahdadkot": "qambar shahdadkot",
+    "dir upper": "upper dir", "dir lower": "lower dir", "bolan": "kachhi", "ajk": "azad kashmir", "haveli": "azad kashmir", "landi": "karachi", "jatoi": "muzaffargarh",
 }
 
 
@@ -92,19 +93,29 @@ class Map:
         p = self.shapes[i].representative_point()
         return max(towns, key=lambda r: r[1])[2] if towns else (p.x, p.y)
 
-    def anchor(self, places: list[str]) -> tuple | None:
+    def anchor(self, places: list[str], said: str | None = None) -> tuple | None:
         """(point, 'town' or 'district', name) of the city, town or district the story names."""
+        inside = self.district_by_norm.get(ALIASES.get(norm(said), norm(said))) if said else None
         ordered = [p for p in places if not p.startswith("@")] + [p[1:] for p in places if p.startswith("@")]
         towns = []
         for name in ordered:
             n = norm(name)
             found = [r for r in self.places.get(n, []) if r[1] >= 3]
+            if inside is not None:  # the story names the district, so a namesake elsewhere is wrong
+                found = [r for r in found if self.shapes[inside].buffer(0.1).covers(Point(r[2]))]
             if found:
                 towns.append((max(found, key=lambda r: r[1])[2], "town", n))
             else:
                 i = self.district_by_norm.get(ALIASES.get(n, n))
                 if i is not None:
                     towns.append((self.centre(i), "district", n))
+        if inside is not None:
+            return next((t for t in towns if self.shapes[inside].buffer(0.1).covers(Point(t[0]))), None) or (self.centre(inside), "district", norm(said))
+        if not towns:  # no city named: a suburb or village whose name exists in only one area will do
+            for name in ordered:
+                rows = self.places.get(norm(name), [])
+                if len(norm(name)) > 5 and rows and all(km(rows[0][2], r[2]) < 40 for r in rows):
+                    return rows[0][2], "town", norm(name)
         return towns[0] if towns else None
 
     def near(self, name: str, anchor: tuple, refs: list[str]) -> tuple | None:
@@ -173,7 +184,7 @@ def locate(report: dict, atlas: Map, search: Nominatim) -> dict | None:
     named = [r for r in report["roads"] if r not in refs and r != "national highway"]
     places = [p for p in report["places"] if p.strip("@")]
     keys = refs + ["~" + bones(r) for r in named if len(bones(r)) > 5]  # roads by number, then by name
-    anchor = atlas.anchor(places + [w for r in named for w in re.split(r"[- –]+", r)[:2]])
+    anchor = atlas.anchor(places + [w for r in named for w in re.split(r"[- –]+", r)[:2]], report.get("said_district"))
     if not anchor:
         return None
     start, kind, town = anchor

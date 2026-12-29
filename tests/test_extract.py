@@ -81,3 +81,22 @@ def test_people_are_not_places_and_village_numbers_survive():
 
 def test_reads_kills_four():
     assert READ(report("Truck overturns on rickshaw, kills four people", "LAHORE - A truck overturned on a rickshaw near MAO College."))["deaths"] == 4
+
+
+def test_counts_everyone_when_the_title_gives_two_numbers():
+    assert READ(report("2 girls among 4 killed in school van crash", "A dumper hit a school van near Sillanwali."))["deaths"] == 4
+
+
+def test_yearly_totals_animals_and_litres_are_not_deaths():
+    assert READ(report("316 lives lost in road accidents in Faisalabad in 2025: Rescue 1122", "Accidents with motorcycles were most common.")) is None
+    assert READ(report("12 cows killed, 8 injured in Chishtian road accident", "A truck hit the animals.")) is None
+    assert READ(report("40,000-litre fuel oil tanker overturns", "The driver died when the tanker overturned near Multan."))["deaths"] == 1
+
+
+def test_fatally_injured_counts_as_a_death_only():
+    r = READ(report("One killed in motorbike accident in Karachi", "KARACHI - The motorcycle skidded, leaving the rider fatally injured."))
+    assert (r["deaths"], r["injuries"]) == (1, 0)
+
+
+def test_crushed_to_death_is_a_crash():
+    assert READ(report("Man, 3 kids crushed to death by trailer", "A trailer crushed a motorcycle rider in Okara."))["deaths"] >= 3

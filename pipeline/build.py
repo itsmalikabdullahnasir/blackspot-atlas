@@ -1,6 +1,7 @@
 """Turn reports into one list of crashes: locate them, then merge repeat reports."""
 import hashlib
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -14,11 +15,15 @@ def same(a: dict, b: dict) -> bool:
     if abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) > 1:
         return False
     apart = km((a["lon"], a["lat"]), (b["lon"], b["lat"]))
+    if min(a["deaths"], b["deaths"]) >= 8 and set(a["vehicles"]) & set(b["vehicles"]):
+        gap = abs(a["deaths"] - b["deaths"])  # disasters are reported many times, with early counts and rough places
+        limit = 150 if min(a["deaths"], b["deaths"]) < 20 else 1500  # two crashes this deadly on one day are not chance
+        return apart <= limit and gap <= 0.5 * max(a["deaths"], b["deaths"])
     if a["district"] != b["district"] and apart > 25:
         return False
     if a["precision"] == b["precision"] == "spot" and apart > 15:
         return False
-    if not set(a["vehicles"]) & set(b["vehicles"]):
+    if a["vehicles"] and b["vehicles"] and not set(a["vehicles"]) & set(b["vehicles"]):
         return False
     return abs(a["deaths"] - b["deaths"]) <= max(1, 0.35 * max(a["deaths"], b["deaths"])) and abs(a["injuries"] - b["injuries"]) <= max(3, 0.6 * max(a["injuries"], b["injuries"]))
 
@@ -51,24 +56,36 @@ def merge(reports: list[dict]) -> list[dict]:
     return crashes
 
 
-def main() -> None:
-    reports = json.loads((ROOT / "data" / "raw" / "reports.json").read_text(encoding="utf-8"))
+def main(fresh: bool = False) -> None:
+    """Add newly read reports to the located ones we keep, then merge all of them again.
+
+    data/reports.json holds facts, headlines and links, never article text, so the daily job
+    can carry on from it without the articles. Use --fresh after changing the rules.
+    """
+    kept_path = ROOT / "data" / "reports.json"
+    kept = {} if fresh or not kept_path.exists() else {r["id"]: r for r in json.loads(kept_path.read_text(encoding="utf-8"))}
+    reports = [r for r in json.loads((ROOT / "data" / "raw" / "reports.json").read_text(encoding="utf-8")) if r["id"] not in kept]
     atlas, search = Map(), Nominatim()
-    located, lost = [], 0
+    lost = 0
     for r in reports:
         where = locate(r, atlas, search)
         if where:
-            located.append(r | where)
+            kept[r["id"]] = r | where
         else:
             lost += 1
     search.save()
-    crashes = merge(located)
+    save(kept_path, sorted(kept.values(), key=lambda r: (r["date"], r["id"])))
+    crashes = merge(list(kept.values()))
     for c in crashes:  # a short id that stays the same between runs
         c["id"] = f"{c['date']}-{hashlib.sha1(c['sources'][0]['url'].encode()).hexdigest()[:6]}"
-    (ROOT / "data" / "crashes.json").write_text("[\n" + ",\n".join(json.dumps(c, ensure_ascii=False, sort_keys=True) for c in crashes) + "\n]\n", encoding="utf-8")
+    save(ROOT / "data" / "crashes.json", crashes)
     n = {p: sum(c["precision"] == p for c in crashes) for p in ORDER}
-    print(len(reports), "reports;", lost, "could not be placed;", len(crashes), "separate crashes:", n, "| asked Nominatim", search.asked)
+    print(len(reports), "new reports;", lost, "could not be placed;", len(crashes), "separate crashes:", n, "| asked Nominatim", search.asked)
+
+
+def save(path: Path, rows: list[dict]) -> None:
+    path.write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in rows) + "\n]\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    main("--fresh" in sys.argv)
