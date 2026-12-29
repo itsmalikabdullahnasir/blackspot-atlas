@@ -1,20 +1,22 @@
 """Load roads and districts (once), then the current crashes, and score the roads."""
 import json
+import sys
 import zipfile
 from pathlib import Path
 
 from connect import connect
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
+sys.path.insert(0, str(ROOT / "pipeline"))
+from osm import read as osm  # noqa: E402
 
 
 def load_roads(db) -> None:
     if db.execute("select count(*) from roads").fetchone()[0]:
         return
     with db.cursor().copy("copy roads (ref, name, class, geom) from stdin") as copy:
-        for file in ("roads_major.json", "roads_primary.json"):
-            for w in json.loads((RAW / file).read_text(encoding="utf-8"))["elements"]:
+        for file in ("roads_major", "roads_primary"):
+            for w in osm(file):
                 points = w.get("geometry", [])
                 if len(points) > 1:
                     t = w["tags"]

@@ -25,16 +25,6 @@ jobs:
           cache-dependency-path: pipeline/requirements.txt
       - run: pip install -r pipeline/requirements.txt
       - run: pytest -q tests
-      - id: month
-        run: echo "key=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
-        with:
-          path: |
-            data/raw/roads_major.json
-            data/raw/roads_primary.json
-            data/raw/places.json
-          key: osm-${{ steps.month.outputs.key }}
-      - run: python pipeline/osm.py # skips files that the cache restored
       - run: python pipeline/collect.py
       - run: python pipeline/extract.py
       - run: python pipeline/build.py

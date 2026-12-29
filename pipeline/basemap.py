@@ -7,8 +7,9 @@ from pathlib import Path
 from shapely.geometry import LineString, mapping, shape
 from shapely.ops import linemerge
 
+from osm import read as osm
+
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
 PROVINCES = {
     "Punjab": "Attock Bahawalnagar Bahawalpur Bhakkar Chakwal Dera_Ghazi_Khan Faisalabad Gujranwala Gujrat Hafizabad Jhang Jhelum Kasur Khanewal Khushab Lahore Layyah Lodhran Mandi_Bahauddin Mianwali Multan Muzaffargarh Narowal Okara Pakpattan Rahim_Yar_Khan Rajanpur Rawalpindi Sahiwal Sargodha Sheikhpura Sialkot Toba_Tek_Singh Vihari",
     "Sindh": "Badin Dadu Ghotki Hyderabad Jacobabad Jamshoro Karachi Kashmore Khairpur Matiari Mirpurkhas Naushehro_Feroze Nawabshah Qambar_Shahdadkot Sanghar Shikarpur Sukkur Tando_Allahyar Tando_Muhammad_Khan Tharparkar Thatta Umerkot",
@@ -36,8 +37,8 @@ def write(name: str, features: list) -> None:
 
 def main() -> None:
     groups = defaultdict(list)
-    for file, kind in (("roads_major.json", "main"), ("roads_primary.json", "other")):
-        for w in json.loads((RAW / file).read_text(encoding="utf-8"))["elements"]:
+    for file, kind in (("roads_major", "main"), ("roads_primary", "other")):
+        for w in osm(file):
             if len(w.get("geometry", [])) > 1:
                 ref = w["tags"].get("ref", "").split(";")[0]
                 cls = "motorway" if w["tags"]["highway"] == "motorway" else kind

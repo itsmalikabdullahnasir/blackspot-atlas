@@ -17,8 +17,9 @@ from pathlib import Path
 from shapely import STRtree
 from shapely.geometry import LineString, Point, shape
 
+from osm import read as osm
+
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
 CACHE = ROOT / "data" / "geocode_cache.json"
 ROADLIKE = r"\b(?:Road|Highway|Motorway|Expressway|Superhighway|Bypass|By-pass|Avenue|Boulevard|Shahrah)\b(?!.*(?:Chowk|Interchange|Morr?|Stop|Bridge|Toll))"
 # Whole neighbourhoods, and buildings where the hurt were taken: neither is the place of a crash.
@@ -62,7 +63,7 @@ class Map:
         self.tree = STRtree(self.shapes)
         self.district_by_norm = {norm(n): i for i, n in enumerate(self.names)}
         self.places, self.by_bones = defaultdict(list), defaultdict(list)
-        for e in json.loads((RAW / "places.json").read_text(encoding="utf-8"))["elements"]:
+        for e in osm("places"):
             t = e["tags"]
             for name in {t.get("name:en"), t.get("name"), t.get("alt_name:en"), t.get("alt_name")} - {None}:
                 if re.search("[A-Za-z]", name):
@@ -71,8 +72,8 @@ class Map:
                     if len(bones(name)) >= 4:
                         self.by_bones[bones(name)].append(row)
         self.roads, self.lines = [], []
-        for file in ("roads_major.json", "roads_primary.json"):
-            for w in json.loads((RAW / file).read_text(encoding="utf-8"))["elements"]:
+        for file in ("roads_major", "roads_primary"):
+            for w in osm(file):
                 if len(w.get("geometry", [])) > 1:
                     self.lines.append(LineString([(p["lon"], p["lat"]) for p in w["geometry"]]))
                     self.roads.append((w["tags"].get("ref", ""), w["tags"].get("name:en") or w["tags"].get("name") or ""))
