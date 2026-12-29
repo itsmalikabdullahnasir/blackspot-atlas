@@ -1,6 +1,6 @@
 # BlackSpot Atlas
 
-**Live site:** https://blackspot-atlas.vercel.app
+**Live site:** https://blackspot-atlas.vercel.app · **Copy on GitHub Pages:** https://itsmalikabdullahnasir.github.io/blackspot-atlas/
 
 Rescue 1122 went to 482,870 road crashes in Punjab in 2025, yet no public map shows where on Pakistan's roads people keep dying. BlackSpot Atlas reads road crash stories in the news, finds the place, and marks the stretches where it happens again.
 
