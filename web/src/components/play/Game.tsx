@@ -17,7 +17,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 function Blocks({ total, used }: { total: number; used: number }) {
   return (
     <span className="flex flex-wrap gap-1" aria-hidden="true">
-      {Array.from({ length: total }, (_, i) => <i key={i} className={`h-6 w-3.5 rounded-[3px] ${i < total - used ? "bg-paint" : "shadow-[inset_0_0_0_2px_#6d727a]"}`} />)}
+      {Array.from({ length: total }, (_, i) => <i key={i} className={`h-5 w-2.5 rounded-[3px] md:h-6 md:w-3.5 ${i < total - used ? "bg-paint" : "shadow-[inset_0_0_0_2px_#6d727a]"}`} />)}
     </span>
   );
 }
@@ -38,7 +38,7 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
 
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
   const scene = useRef<RoadScene | null>(null);
   const [phase, setPhase] = useState<Phase>("ready");
   const [view, setView] = useState<View | null>(null);
@@ -71,8 +71,8 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
     return () => { watcher.disconnect(); made.destroy(); scene.current = null; };
   }, [level]);
 
-  const toPanel = () => { if (window.innerWidth < 1024) panel.current?.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); };
-  const toRoad = () => box.current?.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
+  /** On a phone the road stays at the top and the notes start right below it. */
+  const toRoad = () => { if (window.innerWidth < 1024) root.current?.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); };
 
   const planning = useCallback((seen: Mark[], keep: Plan) => {
     const s = scene.current;
@@ -82,8 +82,9 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
     s.before = seen; s.solid = true;
     s.speed = 1;
     s.restart(keep, true);
-    if (!calm()) s.play();
+    s.play();
     setPhase("plan"); setPaused(false); setMarks([]); setTool(null); setAim(null);
+    if (window.innerWidth < 1024) root.current?.scrollIntoView({ block: "start" });
   }, []);
 
   function watch() {
@@ -114,7 +115,7 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
     save(level.id, { left, total, marks: grade(total, left, best.left) });
     setPhase("done"); setPaused(false);
     setSay(`${near(total)} before. ${left} after.`);
-    requestAnimationFrame(toPanel);
+    requestAnimationFrame(toRoad);
   }
   function run() {
     const s = scene.current;
@@ -215,7 +216,7 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
   const step = { ready: "Meet the road", watch: "1. Watch", plan: "2. Fix", run: "3. Run it again", done: "Result" }[phase];
 
   return (
-    <section className="dark bg-tar text-chalk" onKeyDown={(e) => { if (e.key === "Escape") { setTool(null); setAim(null); scene.current?.setGhost(null); } }}>
+    <section ref={root} className="game dark bg-tar text-chalk" onKeyDown={(e) => { if (e.key === "Escape") { setTool(null); setAim(null); scene.current?.setGhost(null); } }}>
       <div className="mx-auto grid max-w-[1720px] lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* the road */}
         <div className="sticky top-0 z-20 lg:static">
@@ -233,7 +234,7 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
                   <span className="grid size-8 place-items-center rounded-full bg-chalk text-ink shadow-[0_0_0_2px_#1f2226] hover:bg-paint"><svg viewBox="0 0 20 20" className="size-4" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" strokeWidth="3.4" /></svg></span>
                 </button>
               ) : (
-                <button key={spot.id} type="button" onClick={() => tapSpot(spot)} style={style} aria-pressed={aim === spot.id} className={`absolute z-10 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-dashed border-white bg-ink/55 text-white hover:bg-sign ${tool ? "spot-on" : ""} aria-pressed:border-solid aria-pressed:bg-sign`} aria-label={`${tool ? `Put ${FIXES[tool].name} here` : "Choose this place"}: ${spot.name}`}>
+                <button key={spot.id} type="button" onClick={() => tapSpot(spot)} style={style} aria-pressed={aim === spot.id} className={`absolute z-10 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-dashed border-white bg-ink/55 text-white md:size-14 hover:bg-sign ${tool ? "spot-on" : ""} aria-pressed:border-solid aria-pressed:bg-sign`} aria-label={`${tool ? `Put ${FIXES[tool].name} here` : "Choose this place"}: ${spot.name}`}>
                   <svg viewBox="0 0 20 20" className="size-6" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" strokeWidth="3" /></svg>
                 </button>
               );
@@ -267,12 +268,12 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
         </div>
 
         {/* the notebook */}
-        <div ref={panel} className="flex flex-col gap-4 px-5 pb-8 pt-4 lg:h-[calc(100svh-72px)] lg:min-h-[606px] lg:overflow-y-auto lg:px-6 lg:pt-6">
-          <div className="flex items-center justify-between gap-3">
+        <div className="flex min-h-[46svh] flex-col gap-3 px-5 pb-8 pt-3 lg:gap-4 lg:h-[calc(100svh-72px)] lg:min-h-[606px] lg:overflow-y-auto lg:px-6 lg:pt-6">
+          <div className={`flex items-center justify-between gap-3 ${phase === "plan" ? "max-lg:hidden" : ""}`}>
             <p className="font-bold text-paint">{step}</p>
             <Link href="/play" className="inline-flex min-h-11 items-center underline">All five roads</Link>
           </div>
-          <p role="status" className={say && phase !== "done" ? "-mt-2 min-h-[3.1em] rounded-lg bg-tar-2 px-4 pb-2 pt-2.5 leading-snug" : "sr-only"}>{say}</p>
+          <p role="status" className={say && phase !== "done" ? "min-h-[3.4em] rounded-lg lg:-mt-2 bg-tar-2 px-4 pb-2 pt-2.5 leading-snug" : "sr-only"}>{say}</p>
 
           {phase === "ready" && (
             <>
@@ -293,16 +294,16 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
 
           {(phase === "watch" || phase === "plan") && (
             <div>
-              <h2 className="!text-xl">What is going wrong</h2>
-              <ul className="mt-2.5 grid gap-1.5">
+              <h2 className={`!text-xl ${phase === "plan" ? "max-lg:sr-only" : ""}`}>What is going wrong</h2>
+              <ul className={`grid gap-1.5 lg:mt-2.5 ${phase === "plan" ? "max-lg:grid-cols-3" : "mt-2"}`}>
                 {level.dangers.map((d) => {
                   const n = phase === "plan" ? all[d.id] : nowCounts[d.id];
                   const open = known.includes(d.id);
                   return (
                     <li key={d.id}>
-                      <button type="button" disabled={!n} onClick={() => reveal(d.id)} className="flex min-h-12 w-full items-center gap-3 rounded-lg px-1.5 py-1 text-left hover:bg-tar-2 disabled:opacity-45">
+                      <button type="button" disabled={!n} onClick={() => reveal(d.id)} className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-1.5 py-1 text-left hover:bg-tar-2 disabled:opacity-45 ${phase === "plan" ? "max-lg:justify-center max-lg:bg-tar-2" : ""}`}>
                         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-paint pt-0.5 text-lg font-black text-ink">{d.id}</span>
-                        <span className={`min-w-0 flex-1 leading-snug ${open ? "font-semibold" : "text-[#c9ccd0]"}`}>{open ? d.name : n ? "Tap to see what this is" : "Not seen yet"}</span>
+                        <span className={`min-w-0 flex-1 leading-snug ${phase === "plan" ? "max-lg:sr-only" : ""} ${open ? "font-semibold" : "text-[#c9ccd0]"}`}>{open ? d.name : n ? "Tap to see what this is" : "Not seen yet"}</span>
                         <span className="text-2xl font-black tabular-nums">{n}</span>
                       </button>
                     </li>
@@ -326,7 +327,7 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
                   const off = poor || (spot && !spot.takes.includes(f));
                   return (
                     <li key={f}>
-                      <button type="button" {...drags(f)} aria-pressed={tool === f} aria-disabled={poor} title={FIXES[f].what} className={`flex min-h-[60px] w-full cursor-grab touch-none select-none items-center gap-2.5 rounded-lg bg-tar-2 p-2 text-left leading-tight hover:bg-[#474c53] aria-pressed:bg-chalk aria-pressed:text-ink ${off ? "opacity-45" : ""}`}>
+                      <button type="button" {...drags(f)} aria-pressed={tool === f} aria-disabled={poor} title={FIXES[f].what} className={`flex min-h-[54px] w-full cursor-grab lg:min-h-[60px] touch-none select-none items-center gap-2.5 rounded-lg bg-tar-2 p-2 text-left leading-tight hover:bg-[#474c53] aria-pressed:bg-chalk aria-pressed:text-ink ${off ? "opacity-45" : ""}`}>
                         <FixIcon id={f} className="size-10" />
                         <span className="min-w-0 flex-1 pt-0.5 text-[.95rem] font-bold">{FIXES[f].name}<span className="flex gap-0.5 pt-1" aria-hidden="true">{Array.from({ length: FIXES[f].cost }, (_, i) => <i key={i} className="h-2 w-2.5 rounded-[2px] bg-paint shadow-[0_0_0_1px_rgb(0_0_0/.25)]" />)}</span><span className="sr-only">, costs {FIXES[f].cost}</span></span>
                       </button>
@@ -375,7 +376,7 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
                   const n = worth(level, plan, s);
                   return (
                     <li key={s} className="flex gap-3"><FixIcon id={f} className="size-11" />
-                      <p className="flex-1 leading-snug"><strong>{FIXES[f].name}:</strong> {n ? <>it stopped {n} of them.</> : reason(level, plan, s)} <a className="text-[#c9ccd0] underline" href={FIXES[f].url}>{f === "camera" ? "Cochrane review" : "iRAP"}: {FIXES[f].range[0] === FIXES[f].range[1] ? `${FIXES[f].range[0]}% or more` : `${FIXES[f].range[0]} to ${FIXES[f].range[1]}%`} fewer {f === "camera" ? "serious crashes" : "casualties"}</a></p>
+                      <p className="flex-1 leading-snug"><strong>{FIXES[f].name}:</strong> {n ? <>it prevented {near(n)}.</> : reason(level, plan, s)} <a className="text-[#c9ccd0] underline" href={FIXES[f].url}>{f === "camera" ? "Cochrane review" : "iRAP"}: {FIXES[f].range[0] === FIXES[f].range[1] ? `${FIXES[f].range[0]}% or more` : `${FIXES[f].range[0]} to ${FIXES[f].range[1]}%`} fewer {f === "camera" ? "serious crashes" : "casualties"}</a></p>
                     </li>
                   );
                 })}
