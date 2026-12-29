@@ -50,7 +50,7 @@ def main() -> None:
         if parts:
             features.append({"type": "Feature", "properties": {"kind": cls, "ref": ref}, "geometry": rounded({"type": "MultiLineString", "coordinates": [mapping(p)["coordinates"] for p in parts]})})
     write("roads.geojson", features)
-    with zipfile.ZipFile(RAW / "geoboundaries-pak-adm2.zip") as z:
+    with zipfile.ZipFile(ROOT / "data" / "source" / "geoboundaries-pak-adm2.zip") as z:
         areas = json.loads(z.read("geoBoundaries-PAK-ADM2.geojson"))["features"]
     write("districts.geojson", [{"type": "Feature", "properties": {"name": f["properties"]["shapeName"], "province": PROVINCE[f["properties"]["shapeName"]]}, "geometry": rounded(mapping(shape(f["geometry"]).simplify(0.008)))} for f in areas])
 

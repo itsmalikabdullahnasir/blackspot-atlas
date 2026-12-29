@@ -20,7 +20,7 @@ def load_roads(db) -> None:
                     t = w["tags"]
                     line = ",".join(f"{p['lon']:.5f} {p['lat']:.5f}" for p in points)
                     copy.write_row((t.get("ref", "").split(";")[0] or None, t.get("name:en") or t.get("name"), t["highway"], f"SRID=4326;LINESTRING({line})"))
-    with zipfile.ZipFile(RAW / "geoboundaries-pak-adm2.zip") as z:
+    with zipfile.ZipFile(ROOT / "data" / "source" / "geoboundaries-pak-adm2.zip") as z:
         for f in json.loads(z.read("geoBoundaries-PAK-ADM2.geojson"))["features"]:
             db.execute("insert into districts (name, geom) values (%s, st_makevalid(st_simplifypreservetopology(st_setsrid(st_geomfromgeojson(%s), 4326), 0.002)))", (f["properties"]["shapeName"], json.dumps(f["geometry"])))
 

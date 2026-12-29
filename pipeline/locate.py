@@ -55,7 +55,7 @@ def km(a: tuple, b: tuple) -> float:
 
 class Map:
     def __init__(self) -> None:
-        with zipfile.ZipFile(RAW / "geoboundaries-pak-adm2.zip") as z:
+        with zipfile.ZipFile(ROOT / "data" / "source" / "geoboundaries-pak-adm2.zip") as z:
             features = json.loads(z.read("geoBoundaries-PAK-ADM2.geojson"))["features"]
         self.names = [f["properties"]["shapeName"] for f in features]
         self.shapes = [shape(f["geometry"]) for f in features]
