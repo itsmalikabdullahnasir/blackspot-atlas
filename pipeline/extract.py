@@ -45,7 +45,7 @@ CAUSES = {
 }
 WORD = r"(?:(?:[A-Z]\.)+|(?:Dr|St)\.|[A-Z][\w’'-]*)"
 CAPS = rf"{WORD}(?:[ -](?:{WORD}|of|\d{{1,3}}(?:-[A-Z]+)?))*"
-NOT_PLACE = r"^(?:The|An?|He|She|They|It|Police|Rescue|According|Upon|On|In|At|As|After|Edhi|Chhipa|Hospital|District Headquarters.*|DHQ.*|THQ.*|.*Hospital|.*Police(?: Station)?|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day.*|(?:January|February|March|April|May|June|July|August|September|October|November|December).*|CCTV|Eid.*|Muhammad .*|Pakistan|Punjab|Sindh|Balochistan|Khyber.*|K-?P|KP)$"
+NOT_PLACE = r"^(?:The|An?|He|She|They|It|Police|Rescue|According|Upon|On|In|At|As|After|Edhi|Chhipa|Hospital|District Headquarters.*|DHQ.*|THQ.*|.*Hospital|.*Police(?: Station)?|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day.*|(?:January|February|March|April|May|June|July|August|September|October|November|December).*|CCTV|Eid.*|(?:Muhammad|Mohammad|Abdul|Ali|Ahmed|Usman|Yousaf|Shabbir|Hassan|Hussain|Imran|Bilal|Hamza|Asif|Nawaz|Iqbal|Aslam|Akram|Rashid|Tariq|Khalid|Saleem|Zahid|Naveed|Shahid|Amir|Waqas|Faisal|Kamran|Adnan|Irfan|Bibi)(?: .*)?|Gilgit-Baltistan|G-B|Chak No|Pakistan|Punjab|Sindh|Balochistan|Khyber.*|K-?P|KP)$"
 ROAD_WORD = r"(?:Road|Highway|Motorway|Expressway|Bypass|By-pass|Avenue|Boulevard|Shahrah)"
 NAMED_ROADS = [
     (r"\bM-?\s?(\d{1,2})\b", lambda m: f"M-{int(m.group(1))}"),
@@ -101,7 +101,7 @@ def count(text: str, verb: str, other: str) -> int | None:
 class RuleExtractor:
     def extract(self, article: dict) -> dict | None:
         title = re.sub(r"\s*\|\s*The Express Tribune.*$", "", article["title"]).strip()
-        body = article["text"].replace("\xad", "").replace("­", "")
+        body = re.sub(r"\b(No|Nos)\.\s*(?=\d)", r"\1 ", article["text"].replace("\xad", ""))
         sentences = re.split(r"(?<=[a-z\d)”\"])\.\s+(?=[A-Z“\"])", body.replace("\n", " "))
         lead = ". ".join(sentences[:4])
         both = f"{title}. {lead}"
@@ -109,6 +109,8 @@ class RuleExtractor:
         crash = re.search(r"accident|crash|collid|collision|overturn|plung|ran over|run over|rammed|hit by|struck|\bhits?\b|skidded|fell (?:in)?to|mishap", both, re.I)
         if not vehicles or not crash or re.search(FOREIGN, both) or re.search(r"\b(?:gunmen|opened fire|shot dead|blast|suicide|train|helicopter|robbery|snatching|condol\w*|grief|compensation|sought|probe|inquiry|theory|suspicious|verdict|bail|actor|actress|singer|celebrit\w+|protest\w*|fine[sd]?|challans?|sentenced|petition)\b", both, re.I):
             return None
+        if re.search(r"\b(?:booked|arrested|held|dispute|murder\w*|FIR|case|court)\b", title, re.I):
+            return None  # police and court follow-ups, or not a crash
         if re.search(r"(?:last|past) 24 hours|\bRTCs?\b|so far this year|this year", lead):
             return None  # daily or yearly totals, read by bulletins.py
         deaths, injuries = count(title, KILL, HURT), count(title, HURT, KILL)
@@ -125,7 +127,7 @@ class RuleExtractor:
             "cause": next((c for c, p in CAUSES.items() if re.search(p, both, re.I)), None),
             "roads": self.roads(both),
             "places": self.places(both),
-            "several": bool(re.search(r"\b(?:accidents|crashes|mishaps|collisions|separate|different (?:areas|parts|incidents))\b", title + ". " + ". ".join(sentences[:2]), re.I)),
+            "several": bool(re.search(r"\b(?:accidents|crashes|mishaps|collisions)\b", title, re.I) or re.search(r"\b(?:two|three|four|five|six|separate|different|various|several)\s+(?:\w+\s+){0,2}(?:accidents|crashes|mishaps|collisions|incidents)\b", " ".join(sentences[:2]), re.I)),
             "title": title,
         }
 
@@ -149,7 +151,7 @@ class RuleExtractor:
     def places(text: str) -> list[str]:
         """Names after near, at, in and so on, nearest wording first."""
         found = []
-        for lead_in in (r"near(?: the| to)?", r"at(?: the)?", r"in(?: the)?|area of|district|tehsil", r"on(?: the)?|of|outside|between|and"):
+        for lead_in in (r"near(?: the| to)?", r"at(?: the)?", r"in(?: the)?|area of|district|tehsil", r"on(?: the)?|outside|between"):
             for m in re.finditer(rf"\b(?:{lead_in})\s+({CAPS})", text):
                 name = re.sub(r"['’]s\b.*$", "", m.group(1)).strip(" .-'’")
                 if not re.match(NOT_PLACE, name):

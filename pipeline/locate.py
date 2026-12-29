@@ -20,7 +20,8 @@ from shapely.geometry import LineString, Point, shape
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CACHE = ROOT / "data" / "geocode_cache.json"
-RANK = {"city": 4, "town": 3, "suburb": 1, "village": 1, "neighbourhood": 1, "locality": 1}
+ROADLIKE = r"\b(?:Road|Highway|Motorway|Expressway|Superhighway|Bypass|By-pass|Avenue|Boulevard|Shahrah)\b(?!.*(?:Chowk|Interchange|Morr?|Stop|Bridge|Toll))"
+RANK = {"city": 4, "town": 3, "suburb": 2, "village": 1, "neighbourhood": 1, "locality": 1}
 REACH_KM = 60
 ALIASES = {
     "dg khan": "dera ghazi khan", "di khan": "dera ismail khan", "pindi": "rawalpindi", "kpt": "karachi", "nawabshah": "nawabshah",
@@ -105,11 +106,13 @@ class Map:
         return towns[0] if towns else None
 
     def near(self, name: str, anchor: tuple, refs: list[str]) -> tuple | None:
+        """(point, exact) for a place near the town. Suburbs are several km wide, so not exact."""
         rows = [r for r in self.places.get(norm(name), []) if km(r[2], anchor) <= REACH_KM] or [r for r in self.by_bones.get(bones(name), []) if km(r[2], anchor) <= REACH_KM]
         if not rows:
             return None
         on_road = [r for r in rows if refs and (d := self.snap(r[2], refs)) and d[1] < 5]
-        return min(on_road or rows, key=lambda r: km(r[2], anchor))[2]
+        best = min(on_road or rows, key=lambda r: (r[1] > 1, km(r[2], anchor)))
+        return best[2], best[1] == 1
 
     def snap(self, at: tuple, refs: list[str]) -> tuple | None:
         """(point on road, distance in km, road ref, road name), on the named road if there is one."""
@@ -172,22 +175,22 @@ def locate(report: dict, atlas: Map, search: Nominatim) -> dict | None:
         return None
     start, kind, town = anchor
     fine = [p for p in places if not p.startswith("@") and norm(p) != town and norm(p) not in ALIASES and norm(p) not in atlas.district_by_norm]
-    spot, by = None, None
+    fine = [p for p in fine if not re.search(ROADLIKE, p)]
+    spot, by, exact = None, None, True
     for name in fine[:5]:
-        if re.search(r"\b(?:Road|Highway|Motorway|Bypass|Avenue|Boulevard)$", name):
-            continue
-        if at := atlas.near(name, start, refs):
-            spot, by = at, name
-            break
-    if not spot:
+        if (found := atlas.near(name, start, refs)) and (not spot or found[1]):
+            spot, by, exact = found[0], name, found[1]
+            if exact:
+                break
+    if not spot or not exact:
         for name in [p for p in fine[:3] if len(norm(p)) > 4]:
             hit = search.find(name, start)
-            if hit and hit[2] not in ("shop", "office", "boundary", "waterway"):
-                is_road = hit[2] == "highway" and re.search(r"\b(?:Road|Highway|Motorway|Expressway|Bypass|Avenue|Boulevard|Shahrah)", name)
-                if not is_road:
-                    spot, by = hit[:2], name
-                    break
-    precision = "spot" if spot else kind
+            allowed = ("place", "highway", "railway") if " " not in norm(name) else ("place", "highway", "railway", "amenity", "building", "man_made", "tourism", "historic", "landuse", "leisure", "natural")
+            if hit and hit[2] in allowed and not (name == by):
+                spot, by, exact = hit[:2], name, True
+                break
+    # One story about several crashes cannot give one exact place.
+    precision = "spot" if spot and exact and not report["several"] else "town" if spot else kind
     at = spot or start
     snapped = atlas.snap(at, refs)
     road, road_name, on_road = None, None, False

@@ -68,3 +68,12 @@ def test_updated_death_toll():
 
 def test_leaves_out_foreign_crash_named_only_in_the_title():
     assert READ(report("21 killed in road accident in South Africa’s Western Cape", "At least 21 people were killed when a van crashed on Prince Albert Road.")) is None
+
+
+def test_a_killing_is_not_a_crash():
+    assert READ(report("Man crushed to death over canal water dispute", "VEHARI - A man died when rivals ran him over with a tractor near Chak No. 120-WB.")) is None
+
+
+def test_people_are_not_places_and_village_numbers_survive():
+    r = READ(report("Two die in bike-van collision", "MAILSI - Two people died near Chak No. 198 when a van hit a motorcycle. Yousaf, son of Usman, was a resident of Vehari."))
+    assert "Chak No 198" in r["places"] and not {"Yousaf", "Usman"} & set(r["places"])

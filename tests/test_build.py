@@ -27,3 +27,8 @@ def test_different_crashes_stay_apart():
 def test_spelling_and_distance():
     assert bones("Jaranwala") == bones("Jarranwala") and bones("Sahiwal") != bones("Sialkot")
     assert 95 < km((74.0, 31.0), (74.0, 31.9)) < 105
+
+
+def test_round_up_does_not_count_a_crash_twice():
+    crashes = merge([report("a", deaths=14), report("b", deaths=24) | {"several": True}])
+    assert [c["deaths"] for c in crashes] == [14]

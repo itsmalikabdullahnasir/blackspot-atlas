@@ -23,12 +23,20 @@ def same(a: dict, b: dict) -> bool:
     return abs(a["deaths"] - b["deaths"]) <= max(1, 0.35 * max(a["deaths"], b["deaths"])) and abs(a["injuries"] - b["injuries"]) <= max(3, 0.6 * max(a["injuries"], b["injuries"]))
 
 
+def covered(roundup: dict, r: dict) -> bool:
+    days = abs((date.fromisoformat(roundup["date"]) - date.fromisoformat(r["date"])).days)
+    return days <= 1 and 0 < r["deaths"] <= roundup["deaths"] and km((roundup["lon"], roundup["lat"]), (r["lon"], r["lat"])) <= 80
+
+
 ORDER = {"spot": 0, "town": 1, "district": 2}
 
 
 def merge(reports: list[dict]) -> list[dict]:
     crashes: list[dict] = []
+    single = [r for r in reports if not r["several"]]
     for r in sorted(reports, key=lambda r: (r["date"], ORDER[r["precision"]], r["id"])):
+        if r["several"] and any(covered(r, s) for s in single):
+            continue  # this round-up includes a crash that has its own report
         source = {"outlet": r["outlet"], "title": r["title"], "url": r["url"]}
         match = next((c for c in reversed(crashes[-80:]) if same(c, r)), None)
         if match:
