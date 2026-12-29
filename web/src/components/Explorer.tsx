@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RoadMap, type Dot, type Spot } from "./RoadMap";
 
 export type Row = Dot & { date: string; province: string; road: string | null; vehicles: string[]; injuries: number };
@@ -17,12 +17,19 @@ function Pick({ label, value, onChange, options }: { label: string; value: strin
 }
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+const PROBLEMS = "Reported by a road user, checked by a moderator";
+
 export function Explorer({ rows, spots }: { rows: Row[]; spots: SpotRow[] }) {
   const [province, setProvince] = useState("");
   const [road, setRoad] = useState("");
   const [vehicle, setVehicle] = useState("");
   const [when, setWhen] = useState("");
   const [fatal, setFatal] = useState("");
+  const [told, setTold] = useState<Dot[]>([]);
+  useEffect(() => {
+    fetch("/api/places").then((r) => (r.ok ? r.json() : { places: [] })).then((d: { places: { lon: number; lat: number; problem: string; details: string | null }[] }) =>
+      setTold(d.places.map((p) => ({ lon: p.lon, lat: p.lat, title: p.problem, text: PROBLEMS, deaths: 0, public: true })))).catch(() => {});
+  }, []);
   const options = useMemo(() => {
     const roads = new Map<string, number>();
     for (const r of rows) if (r.road && /^[MN]-\d+$/.test(r.road)) roads.set(r.road, (roads.get(r.road) ?? 0) + 1);
@@ -38,6 +45,7 @@ export function Explorer({ rows, spots }: { rows: Row[]; spots: SpotRow[] }) {
     [rows, province, road, vehicle, when, fatal],
   );
   const shownSpots = useMemo(() => (vehicle || when || fatal ? [] : spots.filter((s) => (!province || s.province === province) && (!road || s.road === road))), [spots, province, road, vehicle, when, fatal]);
+  const dots = useMemo(() => [...shown, ...(province || road || vehicle || when || fatal ? [] : told)], [shown, told, province, road, vehicle, when, fatal]);
   const deaths = shown.reduce((a, r) => a + r.deaths, 0);
   return (
     <section id="map" className="dark bg-tar text-chalk">
@@ -48,7 +56,7 @@ export function Explorer({ rows, spots }: { rows: Row[]; spots: SpotRow[] }) {
         <Pick label="Year" value={when} onChange={setWhen} options={[["", "All"], ...options.years.map((p) => [p, p] as [string, string])]} />
         <Pick label="Deaths" value={fatal} onChange={setFatal} options={[["", "Any"], ["1", "1 or more"], ["5", "5 or more"], ["10", "10 or more"]]} />
       </div>
-      <div className="h-[min(84vh,860px)] min-h-[440px]"><RoadMap dots={shown} spots={shownSpots} label="Map of reported road crashes in Pakistan" /></div>
+      <div className="h-[min(84vh,860px)] min-h-[440px]"><RoadMap dots={dots} spots={shownSpots} label="Map of reported road crashes in Pakistan" /></div>
       <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-3 py-5">
         <p role="status" className="text-lg font-bold">{shown.length ? `${shown.length.toLocaleString("en")} crashes, ${deaths.toLocaleString("en")} people killed` : "No reported crashes match. Try fewer filters."}</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[#d5d8dc]">
@@ -56,6 +64,7 @@ export function Explorer({ rows, spots }: { rows: Row[]; spots: SpotRow[] }) {
           <li className="flex items-center gap-2"><i className="size-3.5 rounded-full bg-[#ff5a52]" />People killed</li>
           <li className="flex items-center gap-2"><i className="size-3 rounded-full bg-white" />People hurt</li>
           <li className="flex items-center gap-2"><i className="size-3.5 rounded-full bg-[#ff5a52]/40" />Faint: only the town is known</li>
+          {told.length > 0 && <li className="flex items-center gap-2"><i className="size-3.5 rounded-full bg-[#5cc8ff]" />Reported by road users</li>}
         </ul>
       </div>
     </section>

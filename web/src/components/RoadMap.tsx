@@ -4,7 +4,7 @@ import type { GeoJSONSource, Map as MapType, MapLayerMouseEvent } from "maplibre
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-export type Dot = { lon: number; lat: number; title: string; text: string; deaths: number; rough?: boolean };
+export type Dot = { lon: number; lat: number; title: string; text: string; deaths: number; rough?: boolean; public?: boolean };
 export type Spot = { lon: number; lat: number; title: string; text: string; crashes: number; slug: string };
 const PK: [[number, number], [number, number]] = [[60.7, 23.5], [77.3, 37.2]];
 const points = (rows: (Dot | Spot)[]) => ({
@@ -63,7 +63,7 @@ export function RoadMap({ dots, spots, centre, zoom, onPick, picked, label }: {
           id: "dots", type: "circle", source: "dots",
           paint: {
             "circle-radius": ["interpolate", ["linear"], ["get", "deaths"], 0, 3.5, 5, 7, 20, 12],
-            "circle-color": ["case", [">", ["get", "deaths"], 0], "#ff5a52", "#ffffff"],
+            "circle-color": ["case", ["boolean", ["get", "public"], false], "#5cc8ff", [">", ["get", "deaths"], 0], "#ff5a52", "#ffffff"],
             "circle-opacity": ["case", ["boolean", ["get", "rough"], false], 0.35, 0.9],
             "circle-stroke-color": "#2a2d31", "circle-stroke-width": 1,
           },
