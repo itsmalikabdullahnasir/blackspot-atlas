@@ -247,7 +247,7 @@ export function Game({ id, real, best }: { id: Scene; real: Real | null; best: {
             {(moving || phase === "done") && (
               <p className="pointer-events-none absolute left-3 top-3 flex items-end gap-2 rounded-lg bg-ink/85 px-3 pb-1 pt-2 md:left-5 md:top-5">
                 <span className="text-4xl font-black leading-none text-paint tabular-nums md:text-5xl">{phase === "done" ? left : marks.length}</span>
-                <span className="pb-1 leading-tight">{phase === "watch" ? <>near<br />misses</> : <>near misses<br /><span className="text-[#c9ccd0]">{total} before</span></>}</span>
+                <span className="pb-1 leading-tight">{phase === "watch" ? <>near<br />{marks.length === 1 ? "miss" : "misses"}</> : <>near misses<br /><span className="text-[#c9ccd0]">{total} before</span></>}</span>
               </p>
             )}
             {moving && (
