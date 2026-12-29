@@ -3,6 +3,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapType, MapLayerMouseEvent } from "maplibre-gl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BASE } from "@/lib/site";
 
 export type Dot = { lon: number; lat: number; title: string; text: string; deaths: number; rough?: boolean; public?: boolean; t?: number };
 export type Spot = { lon: number; lat: number; title: string; text: string; crashes: number; slug: string; t?: number };
@@ -34,7 +35,7 @@ export function RoadMap({ dots, spots, centre, zoom, onPick, picked, label, unti
     (async () => {
       const gl = await import("maplibre-gl");
       if (gone || !box.current) return;
-      gl.setWorkerUrl("/map/maplibre-gl-worker.mjs");
+      gl.setWorkerUrl(`${BASE}/map/maplibre-gl-worker.mjs`);
       made = new gl.Map({
         container: box.current,
         style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#2a2d31" } }] },
@@ -54,10 +55,10 @@ export function RoadMap({ dots, spots, centre, zoom, onPick, picked, label, unti
         c.fillStyle = "#ffc91f"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#1f2226"; c.stroke();
         c.beginPath(); c.arc(20, 20, 6.5, 0, 7); c.fillStyle = "#1f2226"; c.fill();
         m.addImage("diamond", c.getImageData(0, 0, side, side), { pixelRatio: dpr });
-        m.addSource("areas", { type: "geojson", data: "/data/districts.geojson" });
+        m.addSource("areas", { type: "geojson", data: `${BASE}/data/districts.geojson` });
         m.addLayer({ id: "areas", type: "fill", source: "areas", paint: { "fill-color": "#383c42" } });
         m.addLayer({ id: "edges", type: "line", source: "areas", paint: { "line-color": "#2a2d31", "line-width": 1 } });
-        m.addSource("roads", { type: "geojson", data: "/data/roads.geojson" });
+        m.addSource("roads", { type: "geojson", data: `${BASE}/data/roads.geojson` });
         const width = (a: number, b: number) => ["interpolate", ["linear"], ["zoom"], 4, a, 12, b] as never;
         m.addLayer({ id: "other", type: "line", source: "roads", minzoom: 6, filter: ["==", ["get", "kind"], "other"], paint: { "line-color": "#6d727a", "line-width": width(0.5, 3) } });
         m.addLayer({ id: "main", type: "line", source: "roads", filter: ["==", ["get", "kind"], "main"], paint: { "line-color": "#a9adb3", "line-width": width(0.9, 6) } });

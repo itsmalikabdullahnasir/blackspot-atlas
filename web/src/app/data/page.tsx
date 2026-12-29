@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { crashes, sections } from "@/lib/data";
+import { MAIN } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Data and API", description: "Download every crash as CSV or GeoJSON, or call the free API." };
 const Code = ({ children }: { children: React.ReactNode }) => <code className="block overflow-x-auto whitespace-nowrap rounded-lg bg-tar px-4 pb-2.5 pt-3 text-[.95rem] text-chalk">{children}</code>;
@@ -15,7 +16,7 @@ export default function Page() {
           <section key={set} className="rounded-xl bg-verge p-7">
             <h2 className="!text-3xl">{name}</h2>
             <p className="mt-2 text-soft">{size}</p>
-            <div className="mt-6 flex flex-wrap gap-3"><a className="btn" href={`/api/v1/${set}?format=csv`}>CSV</a><a className="btn" href={`/api/v1/${set}?format=geojson`}>GeoJSON</a><a className="btn btn-quiet" href={`/api/v1/${set}`}>JSON</a></div>
+            <div className="mt-6 flex flex-wrap gap-3"><a className="btn" href={`${MAIN}/api/v1/${set}?format=csv`}>CSV</a><a className="btn" href={`${MAIN}/api/v1/${set}?format=geojson`}>GeoJSON</a><a className="btn btn-quiet" href={`${MAIN}/api/v1/${set}`}>JSON</a></div>
           </section>
         ))}
       </div>

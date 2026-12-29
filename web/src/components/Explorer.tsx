@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FilmBar, FilmTitle, dayNumber } from "./Film";
 import { RoadMap, type Dot, type Spot } from "./RoadMap";
+import { MAIN } from "@/lib/site";
 
 export type Row = Dot & { id: string; date: string; province: string; road: string | null; vehicles: string[]; injuries: number };
 type SpotRow = Spot & { ids: string[]; province: string; road: string | null };
@@ -30,7 +31,7 @@ export function Explorer({ rows, spots }: { rows: Row[]; spots: SpotRow[] }) {
   const [playing, setPlaying] = useState(false);
   const [told, setTold] = useState<Dot[]>([]);
   useEffect(() => {
-    fetch("/api/places").then((r) => (r.ok ? r.json() : { places: [] })).then((d: { places: { lon: number; lat: number; problem: string; details: string | null }[] }) =>
+    fetch(`${MAIN}/api/places`).then((r) => (r.ok ? r.json() : { places: [] })).then((d: { places: { lon: number; lat: number; problem: string; details: string | null }[] }) =>
       setTold(d.places.map((p) => ({ lon: p.lon, lat: p.lat, title: p.problem, text: PROBLEMS, deaths: 0, public: true })))).catch(() => {});
   }, []);
   const options = useMemo(() => {

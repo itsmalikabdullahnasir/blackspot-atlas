@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { MAIN } from "@/lib/site";
 
 const LINKS = [["/", "Map"], ["/play", "Play"], ["/districts", "Districts"], ["/data", "Data"], ["/about", "How it works"]] as const;
 
@@ -18,7 +19,7 @@ export function Menu() {
             <Link key={href} href={href} aria-current={path === href || (href !== "/" && path.startsWith(`${href}/`)) ? "page" : undefined} className="inline-flex min-h-11 items-center border-b-4 border-transparent pt-1 font-semibold hover:border-paint/50 aria-[current]:border-paint">{name}</Link>
           ))}
           </nav>
-        <Link href="/report" className="btn btn-paint order-2 my-1 max-sm:!px-4 sm:order-3"><span>Report<span className="max-sm:hidden"> a place</span></span></Link>
+        <Link href={`${MAIN}/report`} className="btn btn-paint order-2 my-1 max-sm:!px-4 sm:order-3"><span>Report<span className="max-sm:hidden"> a place</span></span></Link>
       </div>
     </header>
   );
