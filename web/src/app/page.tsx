@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { Explorer } from "@/components/Explorer";
+import { LiveRoad } from "@/components/play/Preview";
+import { LEVELS } from "@/lib/play/levels";
 import { PUNJAB_2025, blackSpots, count, coverage, crashes, day, firstDay, lastDay, total } from "@/lib/data";
 
 function Arrow() {
   return <svg viewBox="0 0 24 24" className="size-7 shrink-0 md:size-9" aria-hidden="true"><path d="M12 21V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="3.6" /></svg>;
 }
+
+const SHOWN = LEVELS[0];
+const SHOWN_PLAN = { r2: "raised", r3: "island", p1: "zone", p2: "fence" } as const;
 
 export default function Page() {
   const worst = blackSpots.slice(0, 3);
@@ -23,7 +28,7 @@ export default function Page() {
             <p className="mt-6 max-w-xl text-xl text-[#d5d8dc]">
               The news reported {crashes.length.toLocaleString("en")} crashes and {total(crashes).toLocaleString("en")} deaths from {day(firstDay)} to {day(lastDay)}. In {blackSpots.length} places, crashes happened again.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3"><a className="btn btn-paint" href="#map">Open the map</a><a className="btn btn-quiet hover:!bg-white/10" href="#worst">See the 20 worst</a></div>
+            <div className="mt-8 flex flex-wrap gap-3"><a className="btn btn-paint" href="#map">Open the map</a><Link className="btn btn-quiet hover:!bg-white/10" href="/play">Fix a road yourself</Link></div>
           </div>
           <div className="relative pb-16">
             <div className="absolute bottom-0 left-[14%] top-1/2 w-3.5 bg-[#8d9299]" /><div className="absolute bottom-0 right-[14%] top-1/2 w-3.5 bg-[#8d9299]" />
@@ -44,6 +49,19 @@ export default function Page() {
       </section>
 
       <Explorer rows={rows} spots={spots} />
+
+      <section className="dark bg-tar text-chalk">
+        <div className="lane" />
+        <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8 pt-14">
+          <div>
+            <h2>Can you fix this road?</h2>
+            <p className="mt-4 max-w-xl text-lg text-[#d5d8dc]">Five roads, a little money, and the same traffic twice. Find where people nearly get hurt, then put a crossing, a barrier or a U-turn lane where it helps most.</p>
+          </div>
+          <Link href="/play" className="btn btn-paint !min-h-14 !px-7 !text-lg"><svg viewBox="0 0 20 20" className="size-5 -translate-y-px" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor" /></svg>Play</Link>
+        </div>
+        <div className="h-[300px] bg-tar-2 md:h-[360px]"><LiveRoad id={SHOWN.id} plan={SHOWN_PLAN} /></div>
+        <div className="lane" />
+      </section>
 
       <section id="worst" className="wrap scroll-mt-6 pt-20">
         <h2>The 20 worst stretches</h2>
