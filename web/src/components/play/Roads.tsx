@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LEVELS } from "@/lib/play/levels";
 import type { Scene } from "@/lib/play/rules";
 import { useProgress } from "@/lib/play/store";
-import { Diamonds } from "./Game";
+import { Diamonds } from "./Diamonds";
 import { Still } from "./Preview";
 
 export function Roads({ places }: { places: Partial<Record<Scene, string>> }) {

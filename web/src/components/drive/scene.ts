@@ -3,7 +3,7 @@ import type { Route, Way } from "@/lib/drive";
 /** Metres. The car keeps left: its own two lanes are around x = 0, the other side is to the right. */
 const EYE = 1.9, HALF = 4.6, SEE = 330;
 const POST = -7.2;
-type RGB = [number, number, number];
+export type RGB = [number, number, number];
 const SKY: { at: number; top: RGB; mid: RGB; low: RGB; land: RGB; far: RGB }[] = [
   { at: 0, top: [44, 47, 58], mid: [112, 78, 80], low: [226, 122, 66], land: [24, 25, 28], far: [66, 52, 58] },
   { at: 0.1, top: [22, 24, 29], mid: [40, 42, 50], low: [112, 84, 82], land: [20, 21, 24], far: [52, 50, 60] },
@@ -12,10 +12,10 @@ const SKY: { at: number; top: RGB; mid: RGB; low: RGB; land: RGB; far: RGB }[] =
   { at: 0.94, top: [48, 58, 70], mid: [108, 104, 112], low: [214, 142, 104], land: [27, 28, 31], far: [72, 70, 80] },
   { at: 1, top: [112, 142, 160], mid: [214, 186, 160], low: [255, 209, 134], land: [48, 48, 46], far: [122, 116, 120] },
 ];
-const css = (c: RGB, k = 1) => `rgb(${c.map((v) => Math.round(Math.min(255, v * k))).join(" ")})`;
-const noise = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+export const css = (c: RGB, k = 1) => `rgb(${c.map((v) => Math.round(Math.min(255, v * k))).join(" ")})`;
+export const noise = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
 
-function glow(size: number, stops: [number, string][]) {
+export function glow(size: number, stops: [number, string][]) {
   const c = document.createElement("canvas");
   c.width = c.height = size;
   const g = c.getContext("2d")!, r = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);

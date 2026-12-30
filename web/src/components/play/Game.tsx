@@ -5,6 +5,7 @@ import { LEVELS } from "@/lib/play/levels";
 import { FIXES, cost, events, grade, misses, reason, worth, type FixId, type Plan, type Scene, type Spot } from "@/lib/play/rules";
 import type { Mark } from "@/lib/play/sim";
 import { save, useProgress } from "@/lib/play/store";
+import { Diamonds } from "./Diamonds";
 import { FixIcon } from "./FixIcon";
 import { RoadScene } from "./scene";
 
@@ -21,14 +22,6 @@ function Blocks({ total, used }: { total: number; used: number }) {
     </span>
   );
 }
-export function Diamonds({ n, className = "size-7" }: { n: number; className?: string }) {
-  return (
-    <span className="inline-flex gap-1" role="img" aria-label={`${n} of 3 signs earned`}>
-      {[0, 1, 2].map((i) => <svg key={i} viewBox="0 0 40 40" className={className} aria-hidden="true"><path d="M20 3 37 20 20 37 3 20Z" fill={i < n ? "#ffc91f" : "none"} stroke={i < n ? "#ffc91f" : "#8d9299"} strokeWidth="3" strokeLinejoin="round" />{i < n && <path d="m13 20 5 5 9-10" fill="none" stroke="#1f2226" strokeWidth="4" />}</svg>)}
-    </span>
-  );
-}
-
 export function Game({ id, real, best }: { id: Scene; real: Real | null; best: { plan: Plan; left: number } }) {
   const index = LEVELS.findIndex((l) => l.id === id);
   const level = LEVELS[index];
