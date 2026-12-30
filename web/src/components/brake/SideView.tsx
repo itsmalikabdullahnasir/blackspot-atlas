@@ -57,7 +57,7 @@ export function SideView({ event, stretch, usual }: { event: Event; stretch: Str
       <p className="text-lg leading-snug">
         {cap(NAMES[event.kind])} came into the light {m(event.gap)} ahead. {event.phone && "The phone was in your hand. "}
         {p.never && <b>You did not brake. </b>}
-        {hit ? <>At {seen} km/h you needed {m(p.you.stop)}. {kmh(p.enough) < seen ? <b>At {Math.floor(kmh(p.enough))} km/h or less you would have stopped.</b> : <b>Your speed was fine{p.never ? "." : ", but the brake came too late."}</b>}</>
+        {hit ? <>At {seen} km/h you needed {m(p.you.stop)}{p.never && ` with a reaction of ${p.reaction.toFixed(1)} s`}. {kmh(p.enough) < seen ? <b>At {Math.floor(kmh(p.enough))} km/h or less you would have stopped.</b> : <b>{p.never ? "There was room to stop." : "There was room to stop, but the brake came too late."}</b>}</>
           : event.end === "stopped" ? <>You stopped with <b>{m(Math.max(0, room))}</b> to spare.</>
           : <>{event.endV < 1 ? "You stopped next to it, in the other lane." : <>{event.steered ? "You steered round it" : event.brakeS === null ? "You went past it" : "You slowed down and went past it"} at {whole(event.endV)} km/h.</>} The picture shows what a full stop would have looked like.</>}
       </p>

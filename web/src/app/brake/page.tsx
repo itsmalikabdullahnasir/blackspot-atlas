@@ -28,7 +28,7 @@ export default function Page() {
           </ul>
           <div className="grid content-start gap-4">
             <p className="rounded-xl bg-verge p-5"><strong>The sum:</strong> stopping distance = speed × reaction time + speed² ÷ (2 × braking). Go twice as fast and the braking part becomes four times as long.</p>
-            <p><strong>Made up for play:</strong> the roads, what stands in them and when, how people and animals move, how fast the fog changes, the shop owner and the arrival times. The lamps dip by themselves. Real lamps fade slowly and light dark clothes less far, so a real road is harder.</p>
+            <p><strong>Made up for play:</strong> the roads, what stands in them and when, how people and animals move, how fast the fog changes, how quickly the car picks up speed, its top speed, the shop owner and the arrival times. The lamps dip by themselves. Real lamps fade slowly and light dark clothes less far, so a real road is harder.</p>
             <p className="text-soft">This is a game, not driving training.</p>
           </div>
         </div>
