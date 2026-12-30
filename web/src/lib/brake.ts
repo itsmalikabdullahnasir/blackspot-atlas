@@ -87,6 +87,8 @@ export type Event = {
   seenS: number; seenV: number; gap: number; light: number;
   /** Seconds until the foot reached the brake. Null: never, or it was already there. */
   reaction: number | null; brakeS: number | null; already: boolean; phone: boolean; steered: boolean;
+  /** There was no time to wait and see. Only then does the delay say how fast this driver reacts. */
+  urgent: boolean;
   /** How it ended, where the car was, how fast, and where the thing was. */
   end: "stopped" | "passed" | "hit"; endS: number; endV: number; thingS: number;
 };
@@ -256,7 +258,7 @@ export class Sim {
         // Two buffaloes are one surprise, and something in the other lane is still something to see.
         if (o.with === undefined) this.events.push({
           kind: o.kind, thing: o.id, seenT: this.t, seenS: this.s, seenV: this.v, gap: z, light: this.light, reaction: null, brakeS: null,
-          already: input.brake, released: false, phone: !!this.reading, steered: false, end: "passed", endS: this.s, endV: this.v, thingS: o.s, over: false,
+          already: input.brake, released: false, phone: !!this.reading, steered: false, urgent: z < 1.35 * stopping(this.v, this.stretch.grip, ROAD_REACTION), end: "passed", endS: this.s, endV: this.v, thingS: o.s, over: false,
         });
       }
     }
@@ -306,22 +308,25 @@ export type Picture = {
   you: Trace; slower: Trace; thing: number; light: number;
   /** The fastest speed that would have stopped in front of it, with the same reaction. */
   enough: number; reaction: number; real: boolean;
+  /** The foot never reached the brake. The slower car is then drawn with the usual reaction. */
+  never: boolean;
 };
 /** `usual` is this driver's middle reaction time, used when the foot was already down or never moved. */
 export function picture(e: Event, grip: number, usual: number): Picture {
   const reaction = e.reaction ?? (e.already ? 0 : usual), thing = Math.max(1, e.end === "passed" ? e.gap : e.thingS - e.seenS);
   const you = trace(e.seenV, thing, grip, reaction), real = e.end === "stopped" && e.brakeS !== null;
   if (real) { you.foot = Math.max(0, e.brakeS! - e.seenS); you.stop = e.endS - e.seenS; you.left = 0; }
-  if (e.end === "hit") { you.left = e.endV; if (e.brakeS !== null) you.foot = e.brakeS - e.seenS; you.stop = Math.max(you.stop, thing + braking(e.endV, grip)); }
-  return { you, slower: trace(Math.max(0, e.seenV - ms(20)), thing, grip, reaction), thing, light: e.light, enough: fastest(thing - 1, grip, reaction), reaction, real };
+  if (e.end === "hit") { you.left = e.endV; if (e.brakeS !== null) { you.foot = e.brakeS - e.seenS; you.stop = Math.max(you.stop, thing + braking(e.endV, grip)); } }
+  const never = e.end === "hit" && e.brakeS === null;
+  return { never, you, slower: trace(Math.max(0, e.seenV - ms(20)), thing, grip, e.urgent ? reaction : Math.min(reaction, usual)), thing, light: e.light, enough: fastest(thing - 1, grip, reaction), reaction, real };
 }
 /** The one worth showing: the miss, or else the closest stop. */
 export function closest(events: Event[]) {
   const room = (e: Event) => e.end === "hit" ? -1000 : e.end === "stopped" ? e.thingS - e.endS : 500 - e.endV;
   return events.reduce((best, e, i) => (best < 0 || room(e) < room(events[best]) ? i : best), -1);
 }
-/** Reactions that say something about the driver: not a guess, not with a phone in hand. */
-export const fair = (e: Event) => e.reaction !== null && !e.phone && e.reaction > 0.12 && e.reaction < 2.5;
+/** Reactions that say something about the driver: not a guess, not a choice to wait, not with a phone in hand. */
+export const fair = (e: Event) => e.reaction !== null && e.urgent && !e.phone && e.reaction > 0.12 && e.reaction < 2.5;
 export function median(list: number[]) {
   if (!list.length) return null;
   const a = [...list].sort((p, q) => p - q), i = a.length >> 1;
@@ -349,7 +354,7 @@ export class Pilot {
     if (this.style === "chatty" && sim.ringing) sim.answer();
     const blind = !!sim.reading, grip = sim.stretch.grip;
     // People misjudge speed. The steady driver does not.
-    if (this.style === "sensible" && sim.t > this.next) { this.next = sim.t + 2 + this.luck() * 3; this.judge = 0.8 + this.luck() * 0.3; }
+    if (this.style === "sensible" && sim.t > this.next) { this.next = sim.t + 2 + this.luck() * 3; this.judge = 0.78 + this.luck() * 0.27; }
     const base = this.style === "timid" ? ms(38) : this.style === "sensible" || this.style === "steady" ? this.judge * fastest(sim.clear, grip, this.reaction) : 99;
     let limit = base;
     for (const o of sim.things) {

@@ -65,3 +65,10 @@ main:has(> .game) + footer { margin-top: 0; }
 @keyframes spot { from { box-shadow: 0 0 0 0 rgb(255 201 31 / .9); } to { box-shadow: 0 0 0 9px rgb(255 201 31 / .15); background: var(--color-sign); } }
 @media (prefers-reduced-motion: reduce) { main:has(> .game) + footer { margin-top: 0; }
 .spot-on { animation: none; background: var(--color-sign); } }
+
+/* Can you stop: the side view plays once. */
+.bs-roll { animation: bs-roll 1.3s cubic-bezier(.2, .6, .3, 1) backwards; }
+@keyframes bs-roll { from { left: var(--from); } }
+.bs-grow { transform-origin: left; animation: bs-grow .75s ease-out backwards; }
+@keyframes bs-grow { from { scale: 0 1; } }
+@media (prefers-reduced-motion: reduce) { .bs-roll, .bs-grow { animation: none; } }

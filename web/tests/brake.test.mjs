@@ -39,11 +39,12 @@ test("the same night plays the same way twice", () => {
 test("the reaction time is measured from the moment the thing is lit", () => {
   for (const wait of [0.4, 0.8]) for (let seed = 1; seed < 8; seed++) {
     const sim = new Sim(STRETCHES[0], seed);
-    while (!sim.events.length) sim.step({ go: sim.v < 12, brake: false });
+    while (!sim.events.length) sim.step({ go: sim.v < 24, brake: false });
     const seen = sim.t;
     while (sim.t < seen + wait) sim.step({ go: true, brake: false });
     while (sim.v > 0 && sim.done === "no") sim.step({ go: false, brake: true });
-    near(sim.events[0].reaction, wait, 0.03); assert.ok(fair(sim.events[0]));
+    near(sim.events[0].reaction, wait, 0.03);
+    assert.equal(fair(sim.events[0]), sim.events[0].gap < 100, "far away there is time to wait, so it is not a reaction");
   }
 });
 test("a steady driver who stays within the light is never too fast to stop, whatever the night", () => {
@@ -67,12 +68,13 @@ test("the drawn picture agrees with what happened", () => {
       assert.ok(p.slower.v <= p.you.v && p.slower.stop <= p.you.stop + 1e-6 || e.end === "stopped");
       assert.ok(p.you.foot <= p.you.stop + 1e-6);
       if (e.end === "stopped") { stops++; assert.ok(p.you.stop <= p.thing + 0.6, `${stretch.id} ${seed} ${e.kind} ${p.you.stop} ${p.thing}`); }
-      if (e.end === "hit") assert.ok(p.you.left > 0 && p.you.stop >= p.thing);
+      if (e.end === "hit") { assert.ok(p.you.left > 0); assert.equal(p.never, e.brakeS === null); if (!p.never) assert.ok(p.you.stop >= p.thing); }
     }
   }
   assert.ok(hits > 10 && stops > 30);
 });
 test("balance: sensible wins clearly but not always, lazy and random lose, too slow is late", () => {
+  let all = 0;
   for (const stretch of STRETCHES) {
     const N = 24, score = {}, there = {};
     for (const style of ["sensible", "lazy", "random", "timid"]) {
@@ -84,8 +86,10 @@ test("balance: sensible wins clearly but not always, lazy and random lose, too s
       }
     }
     assert.ok(score.sensible > score.lazy + 0.9 && score.sensible > score.random + 0.9, `${stretch.id} ${JSON.stringify(score)}`);
-    assert.ok(there.sensible > 0.55 && score.sensible < 3, `${stretch.id} ${JSON.stringify(there)}`);
+    assert.ok(there.sensible > 0.7 && score.sensible > score.timid + 0.2, `${stretch.id} ${JSON.stringify(there)}`);
+    all += there.sensible / STRETCHES.length;
   }
+  assert.ok(all < 0.99, "even a sensible driver is caught out now and then");
 });
 test("small helpers", () => {
   assert.equal(median([]), null); assert.equal(median([3, 1, 2]), 2); assert.equal(median([1, 2]), 1.5);
