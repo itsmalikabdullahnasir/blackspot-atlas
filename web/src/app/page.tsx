@@ -97,6 +97,24 @@ export default function Page() {
         </ol>
       </section>
 
+      <section className="dark mt-24 bg-tar text-chalk">
+        <div className="lane" />
+        <Link href="/brake" className="group block pb-12">
+          <span className="relative block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${BASE}/brake.jpg`} alt="A stopped truck without lights, seen in the headlamps from a truck driver's seat" width={1440} height={680} loading="lazy" className="h-[330px] w-full object-cover object-[27%_0%] md:h-[560px]" />
+            <span className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-tar to-transparent" />
+          </span>
+          <span className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pt-4">
+            <span className="block">
+              <span className="block text-[clamp(2.1rem,5vw,4.2rem)] font-extrabold leading-none tracking-tight">Can you stop?</span>
+              <span className="mt-4 block max-w-xl text-lg text-[#d5d8dc]">Now you drive. Something stands in the dark, and your lamps find it late. Measure your reaction time, and find the fastest speed that still lets you stop.</span>
+            </span>
+            <span className="btn btn-paint !min-h-14 !px-7 !text-lg">Take the wheel</span>
+          </span>
+        </Link>
+      </section>
+
       <section className="wrap pt-24">
         <div className="grid gap-10 md:grid-cols-2 md:items-center">
           <div>

@@ -14,6 +14,16 @@ Rescue 1122 went to 482,870 road crashes in Punjab in 2025, yet no public map sh
 
 ![Lamps by the N-5 at night](web/public/drive.jpg)
 
+## Can you stop?
+
+![Driving at night in the rain, with a sugarcane trolley without lights in the headlamps](docs/brake.jpg)
+
+[Drive it here](https://blackspot-atlas.vercel.app/brake). You drive six short stretches at night: dry, rain, fog, a ringing phone, worn tyres and a loaded truck. Things stand in the dark and the lamps find them late. After each drive a side view shows where you saw it, where your foot moved, where the car stopped, and the same at 20 km/h less. At the end you get your reaction time and the fastest speed at which you can stop within the light.
+
+- Stopping distance is speed × reaction time + speed² ÷ (2 × braking). Braking on dry and wet roads comes from the [Queensland Government](https://www.qld.gov.au/transport/safety/road-safety/driving-safely/stopping-distances), lamp ranges from the [Manitoba driver's handbook](https://apps.mpi.mb.ca/comms/drivershandbook/night-driving.html), the loaded truck from [Victoria Police](https://www.police.vic.gov.au/trucks-and-heavy-vehicles) and worn tyres from [MIRA tests](https://tyrepress.com/2005/09/mira-produce-more-results).
+- The roads, what stands in them and the arrival times are made up. If you cannot stop, the screen goes black before anything touches.
+- The rules are in `web/src/lib/brake.ts`. `npm test` checks them against Queensland's table and plays every stretch with a sensible, a lazy, a random and a very slow driver.
+
 ## Fix this road, a small game
 
 ![The school gate level, with a crossing and school signs placed](docs/play.jpg)
@@ -101,7 +111,7 @@ python pipeline/build.py              # add --fresh after changing the rules
 pytest tests
 
 cd web && npm install
-npm test                              # the game rules and traffic
+npm test                              # the game rules, the traffic and the braking
 vercel env pull .env.local            # or fill in .env.example
 python ../db/migrate.py && python ../db/load.py
 npm run dev
