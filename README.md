@@ -8,6 +8,12 @@ Rescue 1122 went to 482,870 road crashes in Punjab in 2025, yet no public map sh
 
 ![One black spot, with its crashes and possible fixes](docs/spot.jpg)
 
+## The night drive
+
+[Drive the N-5, N-55 or N-35 at night](https://blackspot-atlas.vercel.app/drive). Each lamp by the road is one person killed in a crash that made the news, at the kilometre where it happened. The bends, districts and mountain skyline come from real data, prepared by `pipeline/drives.py`. Every stop links to its report.
+
+![Lamps by the N-5 at night](web/public/drive.jpg)
+
 ## Fix this road, a small game
 
 ![The school gate level, with a crossing and school signs placed](docs/play.jpg)

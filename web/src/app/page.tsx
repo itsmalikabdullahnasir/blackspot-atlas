@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Explorer } from "@/components/Explorer";
 import { LiveRoad } from "@/components/play/Preview";
 import { LEVELS } from "@/lib/play/levels";
+import { BASE } from "@/lib/site";
 import { PUNJAB_2025, blackSpots, count, coverage, crashes, day, firstDay, lastDay, total } from "@/lib/data";
 
 function Arrow() {
@@ -61,6 +62,19 @@ export default function Page() {
         </div>
         <div className="h-[300px] bg-tar-2 md:h-[360px]"><LiveRoad id={SHOWN.id} plan={SHOWN_PLAN} /></div>
         <div className="lane" />
+      </section>
+
+      <section className="dark bg-tar text-chalk">
+        <Link href="/drive" className="group relative block overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${BASE}/drive.jpg`} alt="A road at night with lit lamps along the verge" width={1440} height={646} loading="lazy" className="h-[460px] w-full object-cover object-[22%_50%] md:h-[600px]" />
+          <span className="absolute inset-0 bg-gradient-to-t from-tar via-tar/10 to-transparent" />
+          <span className="wrap absolute inset-x-0 bottom-10 block">
+            <span className="block text-[clamp(2.1rem,5vw,4.2rem)] font-extrabold leading-none tracking-tight">One lamp for each person killed</span>
+            <span className="mt-4 block max-w-xl text-lg text-[#d5d8dc]">Drive the N-5 from Karachi to Peshawar in one night. The bends and the skyline are the real ones.</span>
+            <span className="btn btn-paint mt-6 !min-h-14 !px-7 !text-lg">Start the night drive</span>
+          </span>
+        </Link>
       </section>
 
       <section id="worst" className="wrap scroll-mt-6 pt-20">
