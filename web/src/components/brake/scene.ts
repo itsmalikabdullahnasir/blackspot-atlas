@@ -114,18 +114,20 @@ export class BrakeScene {
     }
 
     // The help line: where you would stop
+    let sign: (() => void) | null = null;
     if (line && sim.v > 1.5) {
       const z = stopping(sim.v, stretch.grip, reaction) + BACK, ok = z - BACK <= sim.clear + 1;
       if (z > near && z < 230) {
         const y = Y(0, z), thick = Math.max(3, (0.9 * f * eye) / (z * z) + 2.5), l = X(-EDGE, z), r = X(EDGE, z);
         g.fillStyle = ok ? "#ffc91f" : "#ff5a4d"; g.fillRect(l, y - thick / 2, r - l, thick);
         g.fillRect(l - 2, y - 13, 4, 13 + thick / 2); g.fillRect(r - 2, y - 13, 4, 13 + thick / 2);
-        if (!sim.things.some((o) => o.seen && !o.gone && o.s > sim.s)) {
-        g.font = `800 ${clamp(w / 60, 15, 19)}px ${this.font}`; g.textAlign = "center";
-        const words = ok ? "You would stop here" : "You would stop here, in the dark", wide = g.measureText(words).width + 18, mid = clamp((l + r) / 2, wide / 2 + 8, w - wide / 2 - 8);
-        g.fillStyle = "#1f2226"; g.globalAlpha = 0.88; g.beginPath(); g.roundRect(mid - wide / 2, y - 45, wide, 27, 6); g.fill(); g.globalAlpha = 1;
-        g.fillStyle = ok ? "#ffc91f" : "#ff8a80"; g.fillText(words, mid, y - 25);
-        }
+        // Drawn last, so that trees never cover the words
+        if (!sim.things.some((o) => o.seen && !o.gone && o.s > sim.s)) sign = () => {
+          g.font = `800 ${clamp(w / 60, 15, 19)}px ${this.font}`; g.textAlign = "center";
+          const words = ok ? "You would stop here" : "You would stop here, in the dark", wide = g.measureText(words).width + 18, mid = clamp((l + r) / 2, wide / 2 + 8, w - wide / 2 - 8);
+          g.fillStyle = "#1f2226"; g.globalAlpha = 0.88; g.beginPath(); g.roundRect(mid - wide / 2, y - 45, wide, 27, 6); g.fill(); g.globalAlpha = 1;
+          g.fillStyle = ok ? "#ffc91f" : "#ff8a80"; g.fillText(words, mid, y - 25);
+        };
       }
     }
 
@@ -183,6 +185,7 @@ export class BrakeScene {
       g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
     }, 13); });
     all.sort((a, b) => b.z - a.z).forEach((o) => o.paint());
+    (sign as (() => void) | null)?.();
 
     if (fog) {
       // The lamps light the fog itself.
