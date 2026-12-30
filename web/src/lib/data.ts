@@ -2,6 +2,8 @@ import crashRows from "@/generated/crashes.json";
 import sectionRows from "@/generated/sections.json";
 import districtRows from "@/generated/districts.json";
 
+export { count, day } from "./say";
+
 export type Source = { outlet: string; title: string; url: string };
 export type Crash = {
   id: string; date: string; deaths: number; injuries: number; vehicles: string[]; cause: string | null; several: boolean;
@@ -23,8 +25,6 @@ export const crashById = new Map(crashes.map((c) => [c.id, c]));
 export const total = (rows: { deaths: number }[]) => rows.reduce((a, r) => a + r.deaths, 0);
 export const firstDay = crashes[0]?.date ?? "";
 export const lastDay = crashes.at(-1)?.date ?? "";
-export const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-export const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
 
 /** Rescue 1122's totals for Punjab in 2025, as reported by The Express Tribune. */
 export const PUNJAB_2025 = { crashes: 482870, deaths: 4791, url: "https://tribune.com.pk/story/2584124/road-accidents-see-steep-rise" };
