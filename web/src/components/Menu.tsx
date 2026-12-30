@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MAIN } from "@/lib/site";
 
-const LINKS = [["/", "Map"], ["/play", "Play"], ["/districts", "Districts"], ["/data", "Data"], ["/about", "How it works"]] as const;
+const LINKS = [["/", "Map"], ["/play", "Play"], ["/drive", "Drive"], ["/districts", "Districts"], ["/data", "Data"], ["/about", "About"]] as const;
 
 export function Menu() {
   const path = usePathname();
