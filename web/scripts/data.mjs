@@ -43,6 +43,20 @@ out("crashes.json", crashes);
 out("sections.json", sections);
 out("districts.json", { until, districts });
 out("accuracy.json", accuracy);
+
+// The night drive: put each crash at the kilometre where it happened.
+const drives = JSON.parse(read("drives.json"));
+for (const [ref, r] of Object.entries(drives)) {
+  const mine = crashes.filter((c) => c.road === ref);
+  const stops = mine.map((c) => {
+    let best = [Infinity, 0];
+    r.points.forEach(([x, y], i) => { const d = 111.32 * Math.hypot((x - c.lon) * Math.cos((y * Math.PI) / 180), y - c.lat); if (d < best[0]) best = [d, i]; });
+    return { id: c.id, km: Math.min(r.km - 3, Math.max(3, best[1] * r.step)), off: best[0], rough: c.precision !== "spot" };
+  }).filter((s) => s.off <= 15 && byId[s.id].precision !== "district").sort((a, b) => a.km - b.km).map(({ id, km, rough }) => ({ id, km, rough }));
+  drives[ref] = { ...r, stops, missing: mine.length - stops.length };
+}
+out("stops.json", Object.fromEntries(Object.entries(drives).map(([ref, { from, to, km, stops, missing }]) => [ref, { from, to, km, stops, missing }])));
+writeFileSync(new URL("../public/data/drives.json", import.meta.url), JSON.stringify(drives));
 for (const f of ["roads.geojson", "districts.geojson"]) copyFileSync(new URL(`../../data/${f}`, import.meta.url), new URL(`../public/data/${f}`, import.meta.url));
 
 // MapLibre loads its worker from a separate file.
